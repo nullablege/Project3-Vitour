@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Layout.Title">
+    <value>Vitour - Travel &amp; Tour Booking</value>
+  </data>
+  <data name="Home.PageTitle">
+    <value>Home Page</value>
+  </data>
+  <data name="Common.Close">
+    <value>Close</value>
+  </data>
+  <data name="Home.AboutUs.Subtitle">
+    <value>Explore the world</value>
+  </data>
+  <data name="Home.AboutUs.Title">
+    <value>Great opportunity for adventure &amp; travels</value>
+  </data>
+  <data name="Home.AboutUs.Description">
+    <value>Welcome to our Print 128 website! We are a professional and reliable printing company that offers a wide range of printing services.</value>
+  </data>
+  <data name="Home.AboutUs.ClientText">
+    <value>2,500 people booked Tomorrow land Event in last 24 hours</value>
+  </data>
+  <data name="Home.AboutUs.Feature1Title">
+    <value>Trusted travel guide</value>
+  </data>
+  <data name="Home.AboutUs.Feature1Description">
+    <value>Welcome to our Print 128 wesit! company that offers a wide r</value>
+  </data>
+  <data name="Home.AboutUs.Feature2Title">
+    <value>Pesonalized Trips</value>
+  </data>
+  <data name="Home.AboutUs.Feature2Description">
+    <value>Welcome to our Print 128 wesit! company that offers a wide r</value>
+  </data>
+  <data name="Home.AboutUs.ButtonText">
+    <value>More about us</value>
+  </data>
+  <data name="Home.AboutUs.ProfileRoleText">
+    <value>Ceo &amp; Founder</value>
+  </data>
+  <data name="Home.AboutUs.MapCheckText">
+    <value>Checkout Beautiful Places Arround the World.</value>
+  </data>
+  <data name="Home.TourPackages.Subtitle">
+    <value>Explore the world</value>
+  </data>
+  <data name="Home.TourPackages.Title">
+    <value>Amazing Featured Tour Package the world</value>
+  </data>
+  <data name="Home.TourPackages.ViewAllButtonText">
+    <value>View all tour</value>
+  </data>
+  <data name="Home.TourPackages.EmptySection">
+    <value>No tour package is available.</value>
+  </data>
+  <data name="Home.TourPackages.EmptyTab">
+    <value>No tour available in this tab.</value>
+  </data>
+  <data name="Home.TourPackages.Featured">
+    <value>Featured</value>
+  </data>
+  <data name="Home.TourPackages.DefaultBadge">
+    <value>Bestseller</value>
+  </data>
+  <data name="Home.TourPackages.ReviewCount">
+    <value>({0} Review)</value>
+  </data>
+  <data name="Home.TourPackages.DaysCount">
+    <value>{0} days</value>
+  </data>
+  <data name="Home.TourPackages.PersonCount">
+    <value>{0} Person</value>
+  </data>
+  <data name="Home.TourPackages.From">
+    <value>From</value>
+  </data>
+  <data name="Home.Activities.ClipTitle">
+    <value>Activities</value>
+  </data>
+  <data name="Home.Activities.Empty">
+    <value>No activity available.</value>
+  </data>
+  <data name="Home.Activities.GetStarted">
+    <value>Get Started Today</value>
+  </data>
+  <data name="Home.Activities.Outdoor.Label">
+    <value>Outdoor</value>
+  </data>
+  <data name="Home.Activities.Outdoor.Title">
+    <value>Mountain Hiking</value>
+  </data>
+  <data name="Home.Activities.Outdoor.Section1">
+    <value>Trek through breathtaking trails with experienced guides across the world's most stunning mountain ranges.</value>
+  </data>
+  <data name="Home.Activities.Outdoor.Section2">
+    <value>All skill levels welcome - from gentle nature walks to challenging summit attempts.</value>
+  </data>
+  <data name="Home.Activities.WaterSports.Label">
+    <value>Water Sports</value>
+  </data>
+  <data name="Home.Activities.WaterSports.Title">
+    <value>Scuba Diving</value>
+  </data>
+  <data name="Home.Activities.WaterSports.Section1">
+    <value>Dive into crystal-clear waters and discover vibrant marine life with expert instructors.</value>
+  </data>
+  <data name="Home.Activities.WaterSports.Section2">
+    <value>Safe and exciting experiences for beginners and certified divers.</value>
+  </data>
+  <data name="Home.Activities.Aerial.Label">
+    <value>Aerial</value>
+  </data>
+  <data name="Home.Activities.Aerial.Title">
+    <value>Sky Adventure</value>
+  </data>
+  <data name="Home.Activities.Aerial.Section1">
+    <value>Enjoy a bird-eye view with unforgettable air activities and panoramic landscapes.</value>
+  </data>
+  <data name="Home.Activities.Aerial.Section2">
+    <value>Professional teams and modern equipment ensure both safety and fun.</value>
+  </data>
+  <data name="Home.Activities.Cultural.Label">
+    <value>Cultural</value>
+  </data>
+  <data name="Home.Activities.Cultural.Title">
+    <value>Cultural Discovery</value>
+  </data>
+  <data name="Home.Activities.Cultural.Section1">
+    <value>Experience local traditions, cuisine and daily life with curated cultural programs.</value>
+  </data>
+  <data name="Home.Activities.Cultural.Section2">
+    <value>Discover authentic stories and places beyond the standard tour routes.</value>
+  </data>
+  <data name="Home.Activities.Adventure.Label">
+    <value>Adventure</value>
+  </data>
+  <data name="Home.Activities.Adventure.Title">
+    <value>Desert Safari</value>
+  </data>
+  <data name="Home.Activities.Adventure.Section1">
+    <value>Take on thrilling routes and adrenaline-filled adventures with experienced guides.</value>
+  </data>
+  <data name="Home.Activities.Adventure.Section2">
+    <value>Perfect for travelers looking for action, speed and unforgettable moments.</value>
+  </data>
+  <data name="Home.Activities.Nature.Label">
+    <value>Nature</value>
+  </data>
+  <data name="Home.Activities.Nature.Title">
+    <value>Wildlife Discovery</value>
+  </data>
+  <data name="Home.Activities.Nature.Section1">
+    <value>Explore natural habitats and spot unique wildlife in beautiful destinations.</value>
+  </data>
+  <data name="Home.Activities.Nature.Section2">
+    <value>Enjoy peaceful nature escapes with eco-friendly and responsible travel plans.</value>
+  </data>
+  <data name="Home.OfferPackages.Subtitle">
+    <value>Explore the world</value>
+  </data>
+  <data name="Home.OfferPackages.Title">
+    <value>Amazing Featured Tour Package the world</value>
+  </data>
+  <data name="Home.OfferPackages.Description">
+    <value>Welcome to our Print 128 website! We are a professional company that offers a wide range of printing</value>
+  </data>
+  <data name="Home.OfferPackages.PercentOff">
+    <value>% off</value>
+  </data>
+  <data name="Home.OfferPackages.DiscoverPrefix">
+    <value>Discover Great</value>
+  </data>
+  <data name="Home.OfferPackages.DiscoverHighlight">
+    <value>Discount</value>
+  </data>
+  <data name="Home.OfferPackages.DiscoverSuffix">
+    <value>Deals Around the World</value>
+  </data>
+  <data name="Home.OfferPackages.HurryUp">
+    <value>Hurry Up!</value>
+  </data>
+  <data name="Home.OfferPackages.OfferEndsIn">
+    <value>Offer Ends in:</value>
+  </data>
+  <data name="Home.OfferPackages.CtaButtonText">
+    <value>Explore More</value>
+  </data>
+  <data name="Home.OfferPackages.EmptyTours">
+    <value>No tour is selected for this offer package yet.</value>
+  </data>
+  <data name="Home.OfferPackages.Featured">
+    <value>Featured</value>
+  </data>
+  <data name="Home.OfferPackages.DefaultBadge">
+    <value>Bestseller</value>
+  </data>
+  <data name="Home.OfferPackages.ReviewCount">
+    <value>({0} Review)</value>
+  </data>
+  <data name="Home.OfferPackages.DaysCount">
+    <value>{0} days</value>
+  </data>
+  <data name="Home.OfferPackages.PersonCount">
+    <value>{0} Person</value>
+  </data>
+  <data name="Home.OfferPackages.From">
+    <value>From</value>
+  </data>
+  <data name="Home.CounterStats.CtaTitle">
+    <value>Ready to adventure and enjoy natural</value>
+  </data>
+  <data name="Home.CounterStats.CtaDescription">
+    <value>Lorem ipsum dolor sit amet, consectetur notted adipisicin</value>
+  </data>
+  <data name="Home.CounterStats.CtaButtonText">
+    <value>Let's get started</value>
+  </data>
+  <data name="Home.CounterStats.HappyTravellerLine1">
+    <value>Happy</value>
+  </data>
+  <data name="Home.CounterStats.HappyTravellerLine2">
+    <value>Traveller</value>
+  </data>
+  <data name="Home.CounterStats.TotalPositiveReviewsLine1">
+    <value>Total Positive</value>
+  </data>
+  <data name="Home.CounterStats.TotalPositiveReviewsLine2">
+    <value>Reviews</value>
+  </data>
+  <data name="Home.CounterStats.TourCompletedLine1">
+    <value>Tour</value>
+  </data>
+  <data name="Home.CounterStats.TourCompletedLine2">
+    <value>Completed</value>
+  </data>
+  <data name="Home.CounterStats.AwardsWinningLine1">
+    <value>Awards</value>
+  </data>
+  <data name="Home.CounterStats.AwardsWinningLine2">
+    <value>Winning</value>
+  </data>
+  <data name="Home.Destinations.Subtitle">
+    <value>Explore the world</value>
+  </data>
+  <data name="Home.Destinations.Title">
+    <value>We provide top tourist destinations</value>
+  </data>
+  <data name="Home.Destinations.Empty">
+    <value>No destination available.</value>
+  </data>
+  <data name="Home.Destinations.TourCountLabel">
+    <value>{0} tours</value>
+  </data>
+  <data name="Home.Destinations.ViewAllTours">
+    <value>View all tours</value>
+  </data>
+  <data name="Home.BrandLogo.LineText">
+    <value>We've been mentioned in Below Brands</value>
+  </data>
+  <data name="Home.Adventure.Subtitle">
+    <value>Explore the world</value>
+  </data>
+  <data name="Home.Adventure.Title">
+    <value>Adventures for everyone</value>
+  </data>
+  <data name="Home.Adventure.Tab.GlacierTrekking">
+    <value>Glacier Trekking</value>
+  </data>
+  <data name="Home.Adventure.Tab.BungeeJumping">
+    <value>Bungee Jumping</value>
+  </data>
+  <data name="Home.Adventure.Tab.WildlifeSafari">
+    <value>Wildlife Safari</value>
+  </data>
+  <data name="Home.Adventure.Tab.NorthernLights">
+    <value>Northern Lights</value>
+  </data>
+  <data name="Home.Adventure.ComingSoon">
+    <value>Coming soon</value>
+  </data>
+  <data name="Home.Adventure.TourCountLabel">
+    <value>({0} Tour)</value>
+  </data>
+  <data name="Home.BannerContact.Subtitle">
+    <value>Explore the world</value>
+  </data>
+  <data name="Home.BannerContact.Title">
+    <value>Ready to travel with real adventure &amp; enjoy natural</value>
+  </data>
+  <data name="Home.BannerContact.ContactUsAt">
+    <value>Contact us at</value>
+  </data>
+  <data name="Home.BannerBlog.Subtitle">
+    <value>Explore the world</value>
+  </data>
+  <data name="Home.BannerBlog.TitleLine1">
+    <value>Latest news &amp; articles</value>
+  </data>
+  <data name="Home.BannerBlog.TitleFrom">
+    <value>from</value>
+  </data>
+  <data name="Home.BannerBlog.TitleLine2">
+    <value>the blog</value>
+  </data>
+  <data name="Home.BannerBlog.Empty">
+    <value>No blog post available.</value>
+  </data>
+  <data name="Home.BannerBlog.CommentsLabel">
+    <value>Comments ({0})</value>
+  </data>
+  <data name="Home.BannerBlog.ReadMore">
+    <value>Read More</value>
+  </data>
+  <data name="Home.Footer.Description">
+    <value>Explore trusted tours, destinations and travel stories from a single platform.</value>
+  </data>
+  <data name="Home.Footer.QuickLinks">
+    <value>Quick Links</value>
+  </data>
+  <data name="Home.Footer.LinkHome">
+    <value>Home</value>
+  </data>
+  <data name="Home.Footer.LinkTours">
+    <value>Tours</value>
+  </data>
+  <data name="Home.Footer.LinkBlogs">
+    <value>Blogs</value>
+  </data>
+  <data name="Home.Footer.LinkAdminPanel">
+    <value>Admin Panel</value>
+  </data>
+  <data name="Home.Footer.Gallery">
+    <value>Gallery</value>
+  </data>
+  <data name="Home.Footer.Social">
+    <value>Social</value>
+  </data>
+  <data name="Home.Footer.CopyrightPrefix">
+    <value>Copyright © {0} by</value>
+  </data>
+  <data name="Home.Footer.AllRightsReserved">
+    <value>All Rights Reserved</value>
+  </data>
+  <data name="Home.Header.CultureTurkish">
+    <value>Turkish</value>
+  </data>
+  <data name="Home.Header.CultureEnglish">
+    <value>English</value>
+  </data>
+  <data name="Home.Header.BookingNow">
+    <value>Booking Now</value>
+  </data>
+  <data name="Home.Header.FollowUs">
+    <value>Follow Us :</value>
+  </data>
+  <data name="Home.Header.MenuHome">
+    <value>Home</value>
+  </data>
+  <data name="Home.Header.MenuTours">
+    <value>Tours</value>
+  </data>
+  <data name="Home.Header.MenuBlog">
+    <value>Blog</value>
+  </data>
+  <data name="Home.Header.MenuAdmin">
+    <value>Admin</value>
+  </data>
+  <data name="Home.Header.SearchPlaceholder">
+    <value>Search destination...</value>
+  </data>
+  <data name="Home.Offcanvas.Description">
+    <value>Explore trusted tours, destinations and travel stories from a single platform.</value>
+  </data>
+  <data name="SearchForm.DestinationDefault">
+    <value>Destination</value>
+  </data>
+  <data name="SearchForm.TypeDefault">
+    <value>Booking Type</value>
+  </data>
+  <data name="SearchForm.DurationDefault">
+    <value>2-4 days tour</value>
+  </data>
+  <data name="SearchForm.LanguageDefault">
+    <value>Language</value>
+  </data>
+  <data name="SearchForm.MonthDefault">
+    <value>Month</value>
+  </data>
+  <data name="SearchForm.StayDurationDefault">
+    <value>Duration</value>
+  </data>
+  <data name="SearchForm.SearchButton">
+    <value>Search</value>
+  </data>
+  <data name="SearchForm.DestinationLabel">
+    <value>Destination</value>
+  </data>
+  <data name="SearchForm.TypeLabel">
+    <value>Type</value>
+  </data>
+  <data name="SearchForm.DurationLabel">
+    <value>Duration</value>
+  </data>
+  <data name="SearchForm.GuestsLabel">
+    <value>Guests</value>
+  </data>
+  <data name="SearchForm.LanguageLabel">
+    <value>Language</value>
+  </data>
+  <data name="SearchForm.MonthLabel">
+    <value>Any</value>
+  </data>
+  <data name="SearchForm.StayDurationLabel">
+    <value>Any</value>
+  </data>
+  <data name="SearchForm.PriceFilterLabel">
+    <value>Filter By Price</value>
+  </data>
+  <data name="SearchForm.PriceLabel">
+    <value>Price:</value>
+  </data>
+  <data name="Tour.Archive.PageTitle">
+    <value>Tours</value>
+  </data>
+  <data name="Tour.Archive.BreadcrumbTitle">
+    <value>Archive Tour</value>
+  </data>
+  <data name="Tour.Archive.BreadcrumbHome">
+    <value>Home</value>
+  </data>
+  <data name="Tour.Archive.BreadcrumbCurrent">
+    <value>Tour Package</value>
+  </data>
+  <data name="Tour.Archive.ShowingResults">
+    <value>Showing</value>
+  </data>
+  <data name="Tour.Archive.ResultsSuffix">
+    <value>result(s)</value>
+  </data>
+  <data name="Tour.Archive.Filtered">
+    <value>Filtered</value>
+  </data>
+  <data name="Tour.Archive.NoTourFound">
+    <value>No tour found for selected filters.</value>
+  </data>
+  <data name="Tour.Archive.Featured">
+    <value>Featured</value>
+  </data>
+  <data name="Tour.Archive.ReviewCount">
+    <value>({0} Review)</value>
+  </data>
+  <data name="Tour.Archive.DaysCount">
+    <value>{0} days</value>
+  </data>
+  <data name="Tour.Archive.PersonCount">
+    <value>{0} Person</value>
+  </data>
+  <data name="Tour.Archive.From">
+    <value>From</value>
+  </data>
+  <data name="Tour.Archive.Destinations">
+    <value>Destinations</value>
+  </data>
+  <data name="Tour.Archive.Categories">
+    <value>Categories</value>
+  </data>
+  <data name="Tour.Detail.PageTitleFallback">
+    <value>Tour Detail</value>
+  </data>
+  <data name="Tour.Detail.NotFound">
+    <value>Tour not found.</value>
+  </data>
+  <data name="Tour.Detail.TabInformation">
+    <value>Information</value>
+  </data>
+  <data name="Tour.Detail.TabTourPlaning">
+    <value>Tour Planing</value>
+  </data>
+  <data name="Tour.Detail.TabLocationShare">
+    <value>Location share</value>
+  </data>
+  <data name="Tour.Detail.TabReviews">
+    <value>Reviews</value>
+  </data>
+  <data name="Tour.Detail.AdvanceFacilities">
+    <value>Advance Facilities</value>
+  </data>
+  <data name="Tour.Detail.WhatToExpect">
+    <value>What to Expect</value>
+  </data>
+  <data name="Tour.Detail.DepartureReturn">
+    <value>Departure &amp; Return</value>
+  </data>
+  <data name="Tour.Detail.DepartureLocation">
+    <value>Departure Location</value>
+  </data>
+  <data name="Tour.Detail.DepartureTime">
+    <value>Departure Time</value>
+  </data>
+  <data name="Tour.Detail.ReturnTime">
+    <value>Return Time</value>
+  </data>
+  <data name="Tour.Detail.IncludedExclude">
+    <value>Included/Exclude</value>
+  </data>
+  <data name="Tour.Detail.TourAmenities">
+    <value>Tour Amenities</value>
+  </data>
+  <data name="Tour.Detail.TourPlanTitle">
+    <value>Tour Plan :</value>
+  </data>
+  <data name="Tour.Detail.TourPlanEmpty">
+    <value>Tour plan details are not available for this tour.</value>
+  </data>
+  <data name="Tour.Detail.DayTitle">
+    <value>Day {0}: {1}</value>
+  </data>
+  <data name="Tour.Detail.Description">
+    <value>Description:</value>
+  </data>
+  <data name="Tour.Detail.ClientReviews">
+    <value>Client Reviews</value>
+  </data>
+  <data name="Tour.Detail.ReviewsCount">
+    <value>{0} Reviews</value>
+  </data>
+  <data name="Tour.Detail.ReviewAverageOutOf">
+    <value>({0} out of 5)</value>
+  </data>
+  <data name="Tour.Detail.NoReviewYet">
+    <value>No review yet. Be the first to add one.</value>
+  </data>
+  <data name="Tour.Detail.WriteYourReview">
+    <value>Write Your Review</value>
+  </data>
+  <data name="Tour.Detail.PlaceholderName">
+    <value>Enter your name*</value>
+  </data>
+  <data name="Tour.Detail.ScoreLabel">
+    <value>Score*</value>
+  </data>
+  <data name="Tour.Detail.StarAriaLabel">
+    <value>{0} star</value>
+  </data>
+  <data name="Tour.Detail.PlaceholderReview">
+    <value>Enter your review*</value>
+  </data>
+  <data name="Tour.Detail.SendReview">
+    <value>Send Review</value>
+  </data>
+  <data name="Tour.Detail.BookThisTour">
+    <value>Book This Tour</value>
+  </data>
+  <data name="Tour.Detail.PlaceholderNameSurname">
+    <value>Name Surname</value>
+  </data>
+  <data name="Tour.Detail.PlaceholderEmail">
+    <value>Email</value>
+  </data>
+  <data name="Tour.Detail.PlaceholderPhone">
+    <value>Phone Number</value>
+  </data>
+  <data name="Tour.Detail.Child">
+    <value>Child</value>
+  </data>
+  <data name="Tour.Detail.Youth">
+    <value>Youth</value>
+  </data>
+  <data name="Tour.Detail.Adult">
+    <value>Adult</value>
+  </data>
+  <data name="Tour.Detail.ReserveNow">
+    <value>Reserve Now</value>
+  </data>
+  <data name="Tour.Detail.RecentTours">
+    <value>Recent Tours</value>
+  </data>
+  <data name="Tour.Detail.From">
+    <value>From</value>
+  </data>
+  <data name="Tour.Detail.TempDataFillReview">
+    <value>Please fill all review fields.</value>
+  </data>
+  <data name="Tour.Detail.TempDataReviewSubmitted">
+    <value>Your review is submitted and waiting for approval.</value>
+  </data>
+  <data name="Tour.Detail.TempDataFillReservation">
+    <value>Please fill reservation fields.</value>
+  </data>
+  <data name="Blog.Index.PageTitle">
+    <value>Blogs</value>
+  </data>
+  <data name="Blog.Index.BreadcrumbTitle">
+    <value>Blog Page</value>
+  </data>
+  <data name="Blog.Index.BreadcrumbHome">
+    <value>Home</value>
+  </data>
+  <data name="Blog.Index.BreadcrumbCurrent">
+    <value>Blog Page</value>
+  </data>
+  <data name="Blog.Index.Empty">
+    <value>No blog post found for this filter.</value>
+  </data>
+  <data name="Blog.Index.CommentsLabel">
+    <value>Comments ({0})</value>
+  </data>
+  <data name="Blog.Index.ReadMinuteLabel">
+    <value>{0} min Read</value>
+  </data>
+  <data name="Blog.Index.ReadMore">
+    <value>Read More</value>
+  </data>
+  <data name="Blog.Index.Search">
+    <value>Search</value>
+  </data>
+  <data name="Blog.Index.SearchPlaceholder">
+    <value>Type and hit enter</value>
+  </data>
+  <data name="Blog.Index.RecentNews">
+    <value>Recent News</value>
+  </data>
+  <data name="Blog.Index.Categories">
+    <value>Categories</value>
+  </data>
+  <data name="Blog.Index.PopularTags">
+    <value>Popular Tags</value>
+  </data>
+  <data name="Blog.Detail.PageTitleFallback">
+    <value>Blog Detail</value>
+  </data>
+  <data name="Blog.Detail.NotFound">
+    <value>Blog not found.</value>
+  </data>
+  <data name="Blog.Detail.BreadcrumbTitle">
+    <value>Blog Details</value>
+  </data>
+  <data name="Blog.Detail.BreadcrumbHome">
+    <value>Home</value>
+  </data>
+  <data name="Blog.Detail.BreadcrumbBlog">
+    <value>Blog</value>
+  </data>
+  <data name="Blog.Detail.CommentsLabel">
+    <value>Comments ({0})</value>
+  </data>
+  <data name="Blog.Detail.ReadMinuteLabel">
+    <value>{0} min Read</value>
+  </data>
+  <data name="Blog.Detail.TagLabel">
+    <value>Tag:</value>
+  </data>
+  <data name="Blog.Detail.RecentNews">
+    <value>Recent News</value>
+  </data>
+  <data name="Blog.Detail.Categories">
+    <value>Categories</value>
+  </data>
+  <data name="Blog.Detail.PopularTags">
+    <value>Popular Tags</value>
+  </data>
+  <data name="Admin.Reservations.ExportPdf">
+    <value>Export PDF</value>
+  </data>
+  <data name="Admin.Reservations.PdfTitle">
+    <value>Reservations Report</value>
+  </data>
+  <data name="Admin.Reservations.ColumnTour">
+    <value>Tour</value>
+  </data>
+  <data name="Admin.Reservations.ColumnName">
+    <value>Name</value>
+  </data>
+  <data name="Admin.Reservations.ColumnEmail">
+    <value>Email</value>
+  </data>
+  <data name="Admin.Reservations.ColumnDate">
+    <value>Date</value>
+  </data>
+  <data name="Admin.Reservations.ColumnTime">
+    <value>Time</value>
+  </data>
+  <data name="Admin.Reservations.ColumnPeople">
+    <value>People</value>
+  </data>
+  <data name="Admin.Reservations.ColumnCreated">
+    <value>Created</value>
+  </data>
+  <data name="Tour.Archive.PaginationPrevious">
+    <value>Previous</value>
+  </data>
+  <data name="Tour.Archive.PaginationNext">
+    <value>Next</value>
+  </data>
+  <data name="Tour.Detail.TabShotGallery">
+    <value>Gallery</value>
+  </data>
+  <data name="Tour.Detail.GalleryEmpty">
+    <value>No gallery images available.</value>
+  </data>
+  <data name="Admin.Tour.ImageUrlsLabel">
+    <value>Gallery Image URLs (one per line)</value>
+  </data>
+</root>

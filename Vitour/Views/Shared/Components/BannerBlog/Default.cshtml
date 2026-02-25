@@ -1,0 +1,83 @@
+@model List<BlogBannerViewModel>
+@using System.Globalization
+
+@{
+    string NormalizeAssetUrl(string value, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return fallback;
+        }
+
+        if (value.StartsWith("~/", StringComparison.Ordinal))
+        {
+            return value[1..];
+        }
+
+        if (value.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"/vitour{value}";
+        }
+
+        return value;
+    }
+
+    var items = Model ?? new List<BlogBannerViewModel>();
+}
+
+<section class="pd-main">
+    <div class="tf-container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="center m0-auto w-text-heading">
+                    <span class="sub-title-heading text-main mb-15 wow fadeInUp animated">@L["Home.BannerBlog.Subtitle"]</span>
+                    <h2 class="title-heading mb-40 wow fadeInUp animated">@L["Home.BannerBlog.TitleLine1"] <span class="text-gray font-yes">@L["Home.BannerBlog.TitleFrom"]</span> @L["Home.BannerBlog.TitleLine2"]</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            @if (items.Count == 0)
+            {
+                <div class="col-lg-12 center pt-40 pb-40">
+                    <h3>@L["Home.BannerBlog.Empty"]</h3>
+                </div>
+            }
+            else
+            {
+                @for (var i = 0; i < items.Count; i++)
+                {
+                    var item = items[i];
+                    var delay = $"0.{i + 1}s";
+                    var imageUrl = NormalizeAssetUrl(item.BlogImageUrl, "/vitour/assets/images/blog/bl1.jpg");
+                    var blogUrl = Url.Action("Detail", "Blog", new { id = item.BlogId });
+                    <div class="col-md-4 wow fadeInUp animated" data-wow-delay="@delay">
+                        <div class="tf-widget-blog blog-style">
+                            <a href="@blogUrl" class="blog-image">
+                                <img src="@imageUrl" alt="">
+                                <div class="category-blog">
+                                    <i class="icon-Group-8"></i>
+                                    <span>@item.BlogCategory</span>
+                                </div>
+                            </a>
+                            <div class="blog-content">
+                                <ul class="meta-list flex-three">
+                                    <li>
+                                        <i class="icon-4"></i>
+                                        <a href="@blogUrl"><span>@item.BlogDate.ToString("dd MMM yyyy", CultureInfo.CurrentUICulture)</span></a>
+                                    </li>
+                                    <li>
+                                        <i class="icon-7"></i>
+                                        <a href="@blogUrl"><span>@L["Home.BannerBlog.CommentsLabel", item.BlogCommentCount.ToString("00")]</span></a>
+                                    </li>
+                                </ul>
+                                <h3 class="entry-title"><a href="@blogUrl">@item.BlogTitle</a></h3>
+                                <p class="des">@item.BlogShortDescription</p>
+                                <a href="@blogUrl" class="btn-read-more">@L["Home.BannerBlog.ReadMore"] <i class="icon-Vector-4"></i></a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>

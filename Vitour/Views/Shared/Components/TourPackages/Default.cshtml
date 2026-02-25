@@ -1,0 +1,158 @@
+@model TourPackagesViewModel
+@using System.Globalization
+
+@{
+    string NormalizeAssetUrl(string value, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return fallback;
+        }
+
+        if (value.StartsWith("~/", StringComparison.Ordinal))
+        {
+            return value[1..];
+        }
+
+        if (value.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"/vitour{value}";
+        }
+
+        return value;
+    }
+
+    var subtitle = L["Home.TourPackages.Subtitle"];
+    var title = L["Home.TourPackages.Title"];
+    var viewAllButtonText = L["Home.TourPackages.ViewAllButtonText"];
+    var viewAllButtonUrl = string.IsNullOrWhiteSpace(Model.ViewAllButtonUrl) ? "#" : Model.ViewAllButtonUrl;
+    var tabs = Model.Tabs ?? new List<TourPackagesTabViewModel>();
+}
+
+<section class="tour-package pd-main">
+    <div class="tf-container w-1456">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="center m0-auto w-text-heading">
+                    <span class="sub-title-heading text-main mb-15 fadeInUp wow">@subtitle</span>
+                    <h2 class="title-heading mb-40 fadeInUp wow">@title</h2>
+                </div>
+                @if (tabs.Count == 0)
+                {
+                    <div class="center pt-40 pb-40">
+                        <h3>@L["Home.TourPackages.EmptySection"]</h3>
+                    </div>
+                }
+                else
+                {
+                    <div class="tab-tour-list">
+                        <ul class="nav justify-content-center tab-list mb-37" id="tourPackagesTab" role="tablist">
+                            @for (var i = 0; i < tabs.Count; i++)
+                            {
+                                var tab = tabs[i];
+                                var tabId = $"tour-packages-tab-{i}";
+                                var tabPaneId = $"tour-packages-tab-pane-{i}";
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link @(i == 0 ? "active" : "")" id="@tabId" data-bs-toggle="tab"
+                                            data-bs-target="#@tabPaneId" type="button" role="tab"
+                                            aria-controls="@tabPaneId" aria-selected="@(i == 0 ? "true" : "false")">@tab.TabName</button>
+                                </li>
+                            }
+                        </ul>
+                        <div class="tab-content" id="tourPackagesTabContent">
+                            @for (var i = 0; i < tabs.Count; i++)
+                            {
+                                var tab = tabs[i];
+                                var tabId = $"tour-packages-tab-{i}";
+                                var tabPaneId = $"tour-packages-tab-pane-{i}";
+
+                                <div class="tab-pane fade @(i == 0 ? "show active" : string.Empty)" id="@tabPaneId" role="tabpanel"
+                                     aria-labelledby="@tabId" tabindex="0">
+                                    <div class="row">
+                                        @if (tab.Tours == null || tab.Tours.Count == 0)
+                                        {
+                                            <div class="col-lg-12 center pt-20 pb-20">
+                                                <h4>@L["Home.TourPackages.EmptyTab"]</h4>
+                                            </div>
+                                        }
+                                        else
+                                        {
+                                            @foreach (var tour in tab.Tours)
+                                            {
+                                                var discountedPrice = tour.DiscountedPrice <= 0 ? tour.Price : tour.DiscountedPrice;
+                                                var reviewCount = tour.ReviewCount <= 0 ? 1 : tour.ReviewCount;
+                                                var photoCount = tour.PhotoCount <= 0 ? 1 : tour.PhotoCount;
+                                                var roundedStars = (int)Math.Round(tour.StarCount, MidpointRounding.AwayFromZero);
+                                                roundedStars = Math.Clamp(roundedStars <= 0 ? 5 : roundedStars, 0, 5);
+                                                var coverImageUrl = NormalizeAssetUrl(tour.CoverImageUrl, "/vitour/assets/images/travel-list/1.jpg");
+                                                var detailUrl = Url.Action("Detail", "Tour", new { id = tour.TourId });
+
+                                                <div class="col-sm-6 col-lg-3">
+                                                    <div class="tour-listing wow fadeInUp animated" data-wow-delay="0.1s">
+                                                        <a href="@detailUrl" class="tour-listing-image">
+                                                            <div class="badge-top flex-two">
+                                                                @if (tour.IsFeatured)
+                                                                {
+                                                                    <span class="feature">@L["Home.TourPackages.Featured"]</span>
+                                                                }
+                                                                <div class="badge-media flex-five">
+                                                                    <span class="media"><i class="icon-Group-1000002909"></i>@photoCount</span>
+                                                                </div>
+                                                            </div>
+                                                            <img src="@coverImageUrl" alt="Image Listing">
+                                                        </a>
+                                                        <div class="tour-listing-content">
+                                                            <span class="tag-listing">@(string.IsNullOrWhiteSpace(tour.Badge) ? L["Home.TourPackages.DefaultBadge"].Value : tour.Badge)</span>
+                                                            <span class="map"><i class="icon-Vector4"></i>@tour.LocationCountry @tour.LocationCity</span>
+                                                            <h3 class="title-tour-list"><a href="@detailUrl">@tour.Title</a></h3>
+                                                            <div class="review">
+                                                                @for (var star = 0; star < roundedStars; star++)
+                                                                {
+                                                                    <i class="icon-Star"></i>
+                                                                }
+                                                                <span>@L["Home.TourPackages.ReviewCount", reviewCount]</span>
+                                                            </div>
+                                                            <div class="icon-box flex-three">
+                                                                <div class="icons flex-three">
+                                                                    <i class="icon-time-left"></i>
+                                                                    <span>@L["Home.TourPackages.DaysCount", tour.DayCount]</span>
+                                                                </div>
+                                                                <div class="icons flex-three">
+                                                                    <i class="icon-Group-1000002917"></i>
+                                                                    <span>@L["Home.TourPackages.PersonCount", tour.PersonalCount]</span>
+                                                                </div>
+                                                            </div>
+                                                            <div class="flex-two">
+                                                                <div class="price-box flex-three">
+                                                                    <p>@L["Home.TourPackages.From"] <span class="price-sale">$@tour.Price.ToString("0.##", CultureInfo.InvariantCulture)</span></p>
+                                                                    <span class="price">$@discountedPrice.ToString("0.##", CultureInfo.InvariantCulture)</span>
+                                                                </div>
+                                                                <div class="icon-bookmark">
+                                                                    <i class="icon-Vector-151"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-lg-12 center mt-44">
+                                            <a href="@viewAllButtonUrl" class="btn-main">
+                                                <p class="btn-main-text">@viewAllButtonText</p>
+                                                <p class="iconer">
+                                                    <i class="icon-13"></i>
+                                                </p>
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,110 @@
+﻿@model FooterViewModel
+
+@{
+    var socialMedias = Model.SocialMedias ?? new List<SocialMediaViewModel>();
+}
+
+<footer class="footer footer-style1">
+    <div class="tf-container">
+        <div class="footer-main">
+            <div class="footer-logo">
+                <div class="logo-footer">
+                    <img src="~/vitour/assets/images/logo2.png" alt="">
+                </div>
+                <p class="des-footer">
+                    @L["Home.Footer.Description"]
+                </p>
+                <ul class="footer-info">
+                    <li class="flex-three">
+                        <i class="icon-noun-mail-5780740-1"></i>
+                        <p>@Model.Mail</p>
+                    </li>
+                    <li class="flex-three">
+                        <i class="icon-Group-9"></i>
+                        <p>@Model.Tel</p>
+                    </li>
+                    <li class="flex-three">
+                        <i class="icon-Layer-19"></i>
+                        <p>@Model.Address</p>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-service">
+                <h5 class="title">@L["Home.Footer.QuickLinks"]</h5>
+                <ul class="footer-menu">
+                    <li>
+                        <a href="@Url.Action("Index", "Home")">@L["Home.Footer.LinkHome"]</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Archive", "Tour")">@L["Home.Footer.LinkTours"]</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Index", "Blog")">@L["Home.Footer.LinkBlogs"]</a>
+                    </li>
+                    <li>
+                        <a href="@Url.Action("Dashboard", "Admin")">@L["Home.Footer.LinkAdminPanel"]</a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer-gallery">
+                <h5 class="title">@L["Home.Footer.Gallery"]</h5>
+                <div class="gallery-img">
+                        <a href="https://themesflat.co/html/vitour/assets/images/gallery/gl1.jpg" data-fancybox="gallery">
+                            <img src="https://themesflat.co/html/vitour/assets/images/gallery/gl1.jpg" alt="image gallery">
+                    </a>
+                        <a href="https://themesflat.co/html/vitour/assets/images/gallery/gl2.jpg" data-fancybox="gallery">
+                            <img src="https://themesflat.co/html/vitour/assets/images/gallery/gl2.jpg" alt="image gallery">
+                    </a>
+                        <a href="https://themesflat.co/html/vitour/assets/images/gallery/gl3.jpg" data-fancybox="gallery">
+                            <img src="https://themesflat.co/html/vitour/assets/images/gallery/gl3.jpg" alt="image gallery">
+                    </a>
+                        <a href="https://themesflat.co/html/vitour/assets/images/gallery/gl4.jpg" data-fancybox="gallery">
+                            <img src="https://themesflat.co/html/vitour/assets/images/gallery/gl4.jpg" alt="image gallery">
+                    </a>
+                        <a href="https://themesflat.co/html/vitour/assets/images/gallery/gl5.jpg" data-fancybox="gallery">
+                            <img src="https://themesflat.co/html/vitour/assets/images/gallery/gl5.jpg" alt="image gallery">
+                    </a>
+                        <a href="https://themesflat.co/html/vitour/assets/images/gallery/gl6.jpg" data-fancybox="gallery">
+                            <img src="https://themesflat.co/html/vitour/assets/images/gallery/gl6.jpg" alt="image gallery">
+                    </a>
+                </div>
+            </div>
+            <div class="footer-newsletter">
+                <h5 class="title">@L["Home.Footer.Social"]</h5>
+                <ul class="social-ft flex-three">
+                    @foreach (var socialMedia in socialMedias)
+                    {
+                        <li>
+                            <a href="@socialMedia.SocialMediaUrl" target="_blank" rel="noopener noreferrer">
+                                <i class="@socialMedia.SocialMediaIcon"></i>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+
+        <div class="row footer-bottom">
+            <div class="col-md-6">
+                <p class="copy-right">
+                    @L["Home.Footer.CopyrightPrefix", DateTime.UtcNow.Year] <a href="@Url.Action("Index", "Home")" class="text-main">Vitour.</a> @L["Home.Footer.AllRightsReserved"]
+                </p>
+            </div>
+            <div class="col-md-6">
+                <ul class="social flex-six">
+                    @foreach (var socialMedia in socialMedias)
+                    {
+                        <li>
+                            <a href="@socialMedia.SocialMediaUrl" target="_blank" rel="noopener noreferrer">
+                                <i class="@socialMedia.SocialMediaIcon"></i>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+

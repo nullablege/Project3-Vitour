@@ -1,0 +1,154 @@
+@model OfferPackageViewModel
+@using System.Globalization
+
+@{
+    string NormalizeAssetUrl(string value, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return fallback;
+        }
+
+        if (value.StartsWith("~/", StringComparison.Ordinal))
+        {
+            return value[1..];
+        }
+
+        if (value.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"/vitour{value}";
+        }
+
+        return value;
+    }
+
+    var ctaUrl = string.IsNullOrWhiteSpace(Model.CtaButtonUrl) ? "#" : Model.CtaButtonUrl;
+    var ctaButtonText = L["Home.OfferPackages.CtaButtonText"];
+    var featureImageUrl = NormalizeAssetUrl(Model.FeatureImageUrl, "/vitour/assets/images/page/feature.jpg");
+}
+
+<section class="offer-package pd-main bg-1 relative">
+    <img src="@featureImageUrl" alt="image" class="feature-ofer">
+    <div class="tf-container">
+        <div class="row align-center z-index3 relative">
+            <div class="col-lg-5">
+                <div class="content">
+                    <div class="mb-50">
+                        <span class="sub-title-heading text-main mb-15 fadeInUp wow">@L["Home.OfferPackages.Subtitle"]</span>
+                        <h2 class="title-heading mb-32 fadeInUp wow">@L["Home.OfferPackages.Title"]</h2>
+                        <p class="des-heading fadeInUp wow">@L["Home.OfferPackages.Description"]</p>
+                    </div>
+                    <div class="inner-content flex-three">
+                        <div class="offer fadeInUp wow">
+                            <span class="number">@Model.DiscountPercent <span>@L["Home.OfferPackages.PercentOff"]</span></span>
+                        </div>
+                        <p class="font-italic fadeInUp wow">
+                            @L["Home.OfferPackages.DiscoverPrefix"] <span class="text-main">@L["Home.OfferPackages.DiscoverHighlight"]</span> @L["Home.OfferPackages.DiscoverSuffix"]
+                        </p>
+                    </div>
+                    <div class="count-dow-wrap flex-three mb-50">
+                        <div class="title-counters fadeInUp wow">
+                            <span>@L["Home.OfferPackages.HurryUp"]</span>
+                            <p>@L["Home.OfferPackages.OfferEndsIn"]</p>
+                        </div>
+                        <div class="count-down relative fadeInUp wow">
+                            <div class="featured-countdown">
+                                <div class="js-countdown" data-timer="@Model.CountdownSeconds" data-labels="days,hours,minutes,seconds"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="btn-wap fadeInUp wow">
+                        <a href="@ctaUrl" class="btn-main">
+                            <p class="btn-main-text">@ctaButtonText</p>
+                            <p class="iconer">
+                                <i class="icon-arrow-right"></i>
+                            </p>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="relative on-week-swipper-wrap">
+                    <div class="swiper offer-package-swipper overflow-hidden relative">
+                        <div class="swiper-wrapper">
+                            @if (Model.Tours.Count == 0)
+                            {
+                                    <div class="swiper-slide">
+                                        <div class="tour-listing">
+                                            <div class="tour-listing-content">
+                                                <h3 class="title-tour-list">@L["Home.OfferPackages.EmptyTours"]</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                            }
+                            else
+                            {
+                                @foreach (var tour in Model.Tours)
+                                {
+                                    var discountedPrice = tour.DiscountedPrice <= 0 ? tour.Price : tour.DiscountedPrice;
+                                    var reviewCount = tour.ReviewCount <= 0 ? 1 : tour.ReviewCount;
+                                    var photoCount = tour.PhotoCount <= 0 ? 1 : tour.PhotoCount;
+                                    var roundedStars = (int)Math.Round(tour.StarCount, MidpointRounding.AwayFromZero);
+                                    roundedStars = Math.Clamp(roundedStars <= 0 ? 5 : roundedStars, 0, 5);
+                                    var coverImageUrl = NormalizeAssetUrl(tour.CoverImageUrl, "/vitour/assets/images/travel-list/15.jpg");
+                                    var detailUrl = Url.Action("Detail", "Tour", new { id = tour.TourId });
+
+                                    <div class="swiper-slide">
+                                        <div class="tour-listing">
+                                            <a href="@detailUrl" class="tour-listing-image">
+                                                <div class="badge-top flex-two">
+                                                    @if (tour.IsFeatured)
+                                                    {
+                                                        <span class="feature">@L["Home.OfferPackages.Featured"]</span>
+                                                    }
+                                                    <div class="badge-media flex-five">
+                                                        <span class="media"><i class="icon-Group-1000002909"></i>@photoCount</span>
+                                                    </div>
+                                                </div>
+                                                <img src="@coverImageUrl" alt="Image Listing">
+                                            </a>
+                                            <div class="tour-listing-content">
+                                                <span class="tag-listing">@(string.IsNullOrWhiteSpace(tour.Badge) ? L["Home.OfferPackages.DefaultBadge"].Value : tour.Badge)</span>
+                                                <span class="map"><i class="icon-Vector4"></i>@tour.LocationCountry @tour.LocationCity</span>
+                                                <h3 class="title-tour-list">
+                                                    <a href="@detailUrl">@tour.Title</a>
+                                                </h3>
+                                                <div class="review">
+                                                    @for (var i = 0; i < roundedStars; i++)
+                                                    {
+                                                        <i class="icon-Star"></i>
+                                                    }
+                                                    <span>@L["Home.OfferPackages.ReviewCount", reviewCount]</span>
+                                                </div>
+                                                <div class="icon-box flex-three">
+                                                    <div class="icons flex-three">
+                                                        <i class="icon-time-left"></i>
+                                                        <span>@L["Home.OfferPackages.DaysCount", tour.DayCount]</span>
+                                                    </div>
+                                                    <div class="icons flex-three">
+                                                        <i class="icon-Group-1000002917"></i>
+                                                        <span>@L["Home.OfferPackages.PersonCount", tour.PersonalCount]</span>
+                                                    </div>
+                                                </div>
+                                                <div class="flex-two">
+                                                    <div class="price-box flex-three">
+                                                        <p>@L["Home.OfferPackages.From"] <span class="price-sale">$@tour.Price.ToString("0.##", CultureInfo.InvariantCulture)</span></p>
+                                                        <span class="price">$@discountedPrice.ToString("0.##", CultureInfo.InvariantCulture)</span>
+                                                    </div>
+                                                    <div class="icon-bookmark">
+                                                        <i class="icon-Vector-151"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

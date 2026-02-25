@@ -1,0 +1,127 @@
+@model List<AdventureElementViewModel>
+@using System.Globalization
+
+@{
+    string NormalizeAssetUrl(string? value, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return fallback;
+        }
+
+        if (value.StartsWith("~/", StringComparison.Ordinal))
+        {
+            return value[1..];
+        }
+
+        if (value.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"/vitour{value}";
+        }
+
+        return value;
+    }
+
+    string NormalizeAdventureUrl(string? value, string? fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return string.IsNullOrWhiteSpace(fallback) ? Url.Action("Archive", "Tour") ?? "/tours" : fallback;
+        }
+
+        if (value.StartsWith("~/", StringComparison.Ordinal))
+        {
+            return Url.Content(value);
+        }
+
+        return value;
+    }
+
+    var items = Model ?? new List<AdventureElementViewModel>();
+    var tabDefinitions = new List<(string Type, string TitleKey, string IconClass)>
+    {
+        ("Glacier Trekking", "Home.Adventure.Tab.GlacierTrekking", "icon-adventure-1"),
+        ("Bungee Jumping", "Home.Adventure.Tab.BungeeJumping", "icon-Group-4"),
+        ("Wildlife Safari", "Home.Adventure.Tab.WildlifeSafari", "icon-Group-31"),
+        ("Northern Lights", "Home.Adventure.Tab.NorthernLights", "icon-river-1")
+    };
+
+    var groups = tabDefinitions
+        .Select(x => new
+        {
+            x.Type,
+            x.TitleKey,
+            x.IconClass,
+            Item = items.FirstOrDefault(y => string.Equals(y.AdventureElementType, x.Type, StringComparison.OrdinalIgnoreCase))
+        })
+        .ToList();
+}
+
+<section class="widget-adventure">
+    <div class="tf-container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="mb-40">
+                    <span class="sub-title-heading text-main mb-15 fadeInUp wow">@L["Home.Adventure.Subtitle"]</span>
+                    <h2 class="title-heading fadeInUp wow">@L["Home.Adventure.Title"]</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="adventure-content">
+                    <nav class="mb-40 adventure-scroll">
+                        <div class="nav nav-justified nav-tabs-adventure" id="adventureTab" role="tablist">
+                            @for (var i = 0; i < groups.Count; i++)
+                            {
+                                var group = groups[i];
+                                var tabId = $"adventure-tab-{i}";
+                                var paneId = $"adventure-pane-{i}";
+                                <li class="nav-link flex-three @(i == 0 ? "active" : string.Empty)" id="@tabId"
+                                    data-bs-toggle="tab" data-bs-target="#@paneId" role="tab"
+                                    aria-controls="@paneId" aria-selected="@(i == 0 ? "true" : "false")">
+                                    <i class="@group.IconClass"></i>
+                                    <span>@L[group.TitleKey]</span>
+                                </li>
+                            }
+                        </div>
+                    </nav>
+                    <div class="tab-content" id="adventureTabContent">
+                        @for (var i = 0; i < groups.Count; i++)
+                        {
+                            var group = groups[i];
+                            var tabId = $"adventure-tab-{i}";
+                            var paneId = $"adventure-pane-{i}";
+                            var item = group.Item;
+                            var imageUrl = NormalizeAssetUrl(item?.ImageUrl, "/vitour/assets/images/tour/tour1.jpg");
+                            var fallbackUrl = string.IsNullOrWhiteSpace(item?.TourId)
+                                ? Url.Action("Archive", "Tour")
+                                : Url.Action("Detail", "Tour", new { id = item.TourId });
+                            var detailUrl = NormalizeAdventureUrl(item?.AdventureElementUrl, fallbackUrl);
+                            var location = string.IsNullOrWhiteSpace(item?.AdventureElementLocation) ? L["Home.Adventure.ComingSoon"].Value : item.AdventureElementLocation;
+                            var tourCount = item?.AdventureElementTourCount > 0 ? item.AdventureElementTourCount : 1;
+                            var price = item?.AdventureElementPrice > 0 ? item.AdventureElementPrice : 0;
+
+                            <div class="tab-pane fade @(i == 0 ? "show active" : string.Empty)" id="@paneId" role="tabpanel" aria-labelledby="@tabId" tabindex="0">
+                                <div class="row">
+                                    <div class="col-6 col-sm-6 col-lg-3">
+                                        <div class="tf-adventure flex-three mb-43">
+                                            <a href="@detailUrl" class="adventure-image">
+                                                <img src="@imageUrl" alt="">
+                                            </a>
+                                            <div class="adventure-image">
+                                                <span class="tour-ad">@L["Home.Adventure.TourCountLabel", tourCount]</span>
+                                                <h6 class="title-ad"><a href="@detailUrl">@location</a></h6>
+                                                <p class="price-ad text-main">$@price.ToString("0.##", CultureInfo.InvariantCulture)</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

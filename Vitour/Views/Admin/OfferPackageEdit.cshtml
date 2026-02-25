@@ -1,0 +1,43 @@
+@model AdminOfferPackageFormViewModel
+
+<div class="inner-header mb-40">
+    <h3 class="title">Edit Offer Package</h3>
+    <p class="des">Subtitle, title, description and button text are static and managed via localization resources.</p>
+</div>
+
+<div class="widget-dash-board">
+    <form asp-action="OfferPackageEdit" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="OfferPackageId" />
+        <div class="input-wrap mb-20">
+            <label>Discount Percent</label>
+            <input asp-for="DiscountPercent" type="number">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Button Url</label>
+            <input asp-for="CtaButtonUrl">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Countdown Seconds</label>
+            <input asp-for="CountdownSeconds" type="number">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Feature Image Url</label>
+            <input asp-for="FeatureImageUrl">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Tours</label>
+            <select asp-for="TourIds" multiple class="form-control" style="min-height:220px;">
+                @foreach (var tourOption in Model.TourOptions ?? new List<AdminSelectOptionViewModel>())
+                {
+                    <option value="@tourOption.Value">@tourOption.Text</option>
+                }
+            </select>
+        </div>
+        <div class="checkbox mb-20">
+            <input asp-for="IsStatus" type="checkbox">
+            <label asp-for="IsStatus">Active</label>
+        </div>
+        <button type="submit" class="btn-main"><p class="btn-main-text">Save</p></button>
+    </form>
+</div>

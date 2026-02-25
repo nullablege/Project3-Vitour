@@ -1,0 +1,57 @@
+@model List<AdminAdventureListItemViewModel>
+
+@{
+    var iconMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        { "Glacier Trekking", "icon-adventure-1" },
+        { "Bungee Jumping", "icon-Group-4" },
+        { "Wildlife Safari", "icon-Group-31" },
+        { "Northern Lights", "icon-river-1" }
+    };
+}
+
+<div class="inner-header mb-40">
+    <h3 class="title">Adventures</h3>
+    <p class="des">Glacier Trekking, Bungee Jumping, Wildlife Safari and Northern Lights are fixed slots.</p>
+    <a href="@Url.Action("AdventureCreate", "Admin")" class="btn-main"><p class="btn-main-text">Create</p></a>
+</div>
+
+<div class="widget-dash-board">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Icon</th>
+                    <th>Type</th>
+                    <th>Tour</th>
+                    <th>Location</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var iconClass = iconMap.TryGetValue(item.AdventureElementType, out var value) ? value : "icon-adventure-1";
+                    <tr>
+                        <td><i class="@iconClass"></i></td>
+                        <td>@item.AdventureElementType</td>
+                        <td>@item.TourTitle</td>
+                        <td>@item.AdventureElementLocation</td>
+                        <td>@item.AdventureElementPrice</td>
+                        <td>@(item.AdventureElementStatus ? "Active" : "Passive")</td>
+                        <td class="flex-three">
+                            <a href="@Url.Action("AdventureEdit", "Admin", new { id = item.AdventureElementId })" class="btn-main"><p class="btn-main-text">Edit</p></a>
+                            <form asp-action="AdventureDelete" asp-controller="Admin" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.AdventureElementId" />
+                                <button type="submit" class="btn-main"><p class="btn-main-text">Delete</p></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

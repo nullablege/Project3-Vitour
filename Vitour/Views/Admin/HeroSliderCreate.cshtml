@@ -1,0 +1,48 @@
+@model AdminHeroSliderFormViewModel
+
+<div class="inner-header mb-40">
+    <h3 class="title">Create Hero Slider</h3>
+</div>
+
+<div class="widget-dash-board">
+    <form asp-action="HeroSliderCreate" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <div class="input-wrap mb-20">
+            <label>Background Image Url</label>
+            <input asp-for="BackgroundImageUrl">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Mask Image Url</label>
+            <input asp-for="MaskImageUrl">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Mask Fly Image Url</label>
+            <input asp-for="MaskFlyImageUrl">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Subtitle</label>
+            <input asp-for="Subtitle">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Title</label>
+            <input asp-for="Title">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Description</label>
+            <textarea asp-for="Description" rows="4"></textarea>
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Animated Words (one line each)</label>
+            <textarea asp-for="AnimatedWordsText" rows="4"></textarea>
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Buttons (Text|Url|IconClass|IsPrimary)</label>
+            <textarea asp-for="ButtonsText" rows="5"></textarea>
+        </div>
+        <div class="checkbox mb-20">
+            <input asp-for="IsStatus" type="checkbox">
+            <label asp-for="IsStatus">Active</label>
+        </div>
+        <button type="submit" class="btn-main"><p class="btn-main-text">Save</p></button>
+    </form>
+</div>

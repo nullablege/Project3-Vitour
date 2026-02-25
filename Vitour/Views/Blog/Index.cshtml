@@ -1,0 +1,160 @@
+@model BlogListPageViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = L["Blog.Index.PageTitle"];
+
+    string NormalizeAssetUrl(string value, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return fallback;
+        }
+
+        if (value.StartsWith("~/", StringComparison.Ordinal))
+        {
+            return value[1..];
+        }
+
+        if (value.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"/vitour{value}";
+        }
+
+        return value;
+    }
+
+    var blogs = Model.Blogs ?? new List<BlogCardViewModel>();
+    var recentBlogs = Model.RecentBlogs ?? new List<BlogCardViewModel>();
+    var categories = Model.Categories ?? new List<CategoryListItemViewModel>();
+    var tags = Model.Tags ?? new List<string>();
+}
+
+<section class="breadcumb-section">
+    <div class="tf-container">
+        <div class="row">
+            <div class="col-lg-12 center z-index1">
+                <h1 class="title">@L["Blog.Index.BreadcrumbTitle"]</h1>
+                <ul class="breadcumb-list flex-five">
+                    <li><a href="@Url.Action("Index", "Home")">@L["Blog.Index.BreadcrumbHome"]</a></li>
+                    <li><span>@L["Blog.Index.BreadcrumbCurrent"]</span></li>
+                </ul>
+                <img class="bcrumb-ab" src="~/vitour/assets/images/page/mask-bcrumb.png" alt="">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="our-blog pd-main">
+    <div class="tf-container">
+        <div class="row">
+            <div class="col-lg-8 col-12">
+                @if (blogs.Count == 0)
+                {
+                    <div class="side-bar-right">
+                        <div class="sidebar-widget">
+                            <h4 class="block-heading">@L["Blog.Index.Empty"]</h4>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var blog in blogs)
+                    {
+                        var detailUrl = Url.Action("Detail", "Blog", new { id = blog.BlogId });
+                        var imageUrl = NormalizeAssetUrl(blog.BlogImageUrl, "/vitour/assets/images/blog/blog.jpg");
+
+                        <article class="side-blog mb-56px">
+                            <div class="blog-image">
+                                <div class="list-categories">
+                                    <a href="@detailUrl" class="new">@blog.BlogDate.ToString("dd MMM", CultureInfo.CurrentCulture)</a>
+                                </div>
+                                <a class="post-thumbnail" href="@detailUrl">
+                                    <img src="@imageUrl" alt="Image blog">
+                                </a>
+                            </div>
+                            <div class="blog-content">
+                                <div class="top-detail-info">
+                                    <ul class="flex-three">
+                                        <li>
+                                            <i class="icon-4"></i>
+                                            <span>@blog.BlogDate.ToString("dd MMM yyyy", CultureInfo.CurrentCulture)</span>
+                                        </li>
+                                        <li>
+                                            <i class="icon-25"></i>
+                                            <span class="date">@L["Blog.Index.CommentsLabel", blog.BlogCommentCount.ToString("00")]</span>
+                                        </li>
+                                        <li>
+                                            <i class="icon-24"></i>
+                                            <span class="date">@L["Blog.Index.ReadMinuteLabel", blog.ReadMinute]</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <h3 class="entry-title">
+                                    <a href="@detailUrl">@blog.BlogTitle</a>
+                                </h3>
+                                <p class="description">@blog.BlogShortDescription</p>
+                                <div class="button-main">
+                                    <a href="@detailUrl" class="button-link">@L["Blog.Index.ReadMore"] <i class="icon-Arrow-11"></i></a>
+                                </div>
+                            </div>
+                        </article>
+                    }
+                }
+            </div>
+            <div class="col-lg-4 col-12">
+                <div class="side-bar-right">
+                    <div class="sidebar-widget">
+                        <h6 class="block-heading">@L["Blog.Index.Search"]</h6>
+                        <form action="@Url.Action("Index", "Blog")" method="get" id="search-box">
+                            <input type="text" placeholder="@L["Blog.Index.SearchPlaceholder"]" name="tag">
+                        </form>
+                    </div>
+                    <div class="sidebar-widget">
+                        <h6 class="block-heading">@L["Blog.Index.RecentNews"]</h6>
+                        @foreach (var recentBlog in recentBlogs)
+                        {
+                            var detailUrl = Url.Action("Detail", "Blog", new { id = recentBlog.BlogId });
+                            var imageUrl = NormalizeAssetUrl(recentBlog.BlogImageUrl, "/vitour/assets/images/blog/blog1.jpg");
+                            <div class="recent-post mb-20">
+                                <div class="recent-post-image">
+                                    <a href="@detailUrl">
+                                        <img src="@imageUrl" alt="">
+                                    </a>
+                                </div>
+                                <div class="recent-post-content">
+                                    <p class="date">@recentBlog.BlogDate.ToString("dd MMM yyyy", CultureInfo.CurrentCulture)</p>
+                                    <h6><a href="@detailUrl">@recentBlog.BlogTitle</a></h6>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                    <div class="sidebar-widget">
+                        <h6 class="block-heading">@L["Blog.Index.Categories"]</h6>
+                        <ul class="categories">
+                            @foreach (var category in categories)
+                            {
+                                <li>
+                                    <a href="@Url.Action("Index", "Blog", new { categoryId = category.CategoryId })">
+                                        <span class="text">@category.CategoryName</span>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                    <div class="sidebar-widget">
+                        <h6 class="block-heading">@L["Blog.Index.PopularTags"]</h6>
+                        <ul class="tag-listing flex-three">
+                            @foreach (var tag in tags)
+                            {
+                                <li>
+                                    <a href="@Url.Action("Index", "Blog", new { tag })">@tag</a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

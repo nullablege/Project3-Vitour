@@ -1,0 +1,53 @@
+@model AdminAdventureFormViewModel
+
+<div class="inner-header mb-40">
+    <h3 class="title">Edit Adventure</h3>
+</div>
+
+<div class="widget-dash-board">
+    <form asp-action="AdventureEdit" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-20"></div>
+        <input type="hidden" asp-for="AdventureElementId" />
+        <div class="input-wrap mb-20">
+            <label>Type</label>
+            <input asp-for="AdventureElementType" readonly>
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Tour</label>
+            <select asp-for="TourId" class="form-control" required>
+                <option value="">Select a tour</option>
+                @foreach (var tourOption in Model.TourOptions ?? new List<AdminSelectOptionViewModel>())
+                {
+                    <option value="@tourOption.Value">@tourOption.Text</option>
+                }
+            </select>
+            <span asp-validation-for="TourId" class="text-danger"></span>
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Location Text</label>
+            <input asp-for="AdventureElementLocation">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Tour Count</label>
+            <input asp-for="AdventureElementTourCount" type="number">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Price</label>
+            <input asp-for="AdventureElementPrice" type="number">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Image Url</label>
+            <input asp-for="ImageUrl">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Adventure Url</label>
+            <input asp-for="AdventureElementUrl">
+        </div>
+        <div class="checkbox mb-20">
+            <input asp-for="AdventureElementStatus" type="checkbox">
+            <label asp-for="AdventureElementStatus">Active</label>
+        </div>
+        <button type="submit" class="btn-main"><p class="btn-main-text">Save</p></button>
+    </form>
+</div>

@@ -1,0 +1,39 @@
+@model List<Vitour.Dtos.SocialMediaDtos.ResultSocialMediaDto>
+
+<div class="inner-header mb-40">
+    <h3 class="title">Social Media</h3>
+    <a href="@Url.Action("SocialMediaCreate", "Admin")" class="btn-main"><p class="btn-main-text">Create</p></a>
+</div>
+
+<div class="widget-dash-board">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Icon</th>
+                    <th>Url</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.SocialMediaName</td>
+                        <td><i class="@item.SocialMediaIcon"></i> @item.SocialMediaIcon</td>
+                        <td>@item.SocialMediaUrl</td>
+                        <td class="flex-three">
+                            <a href="@Url.Action("SocialMediaEdit", "Admin", new { id = item.SocialMediaId })" class="btn-main"><p class="btn-main-text">Edit</p></a>
+                            <form asp-action="SocialMediaDelete" asp-controller="Admin" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.SocialMediaId" />
+                                <button type="submit" class="btn-main"><p class="btn-main-text">Delete</p></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

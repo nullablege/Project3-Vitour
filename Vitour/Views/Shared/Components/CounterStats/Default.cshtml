@@ -1,0 +1,100 @@
+@model CounterStatsViewModel
+@using System.Globalization
+
+@{
+    string NormalizeAssetUrl(string value, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return fallback;
+        }
+
+        if (value.StartsWith("~/", StringComparison.Ordinal))
+        {
+            return value[1..];
+        }
+
+        if (value.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"/vitour{value}";
+        }
+
+        return value;
+    }
+
+    var positiveReviewValue = Math.Ceiling(Model.TotalPositiveReviews <= 0 ? 100 : Model.TotalPositiveReviews).ToString("0", CultureInfo.InvariantCulture);
+    var ctaTitle = L["Home.CounterStats.CtaTitle"];
+    var ctaDescription = L["Home.CounterStats.CtaDescription"];
+    var ctaButtonText = L["Home.CounterStats.CtaButtonText"];
+    var ctaButtonUrl = "/tours";
+    var ctaImageUrl = NormalizeAssetUrl("/vitour/assets/images/page/ready.png", "/vitour/assets/images/page/ready.png");
+}
+
+<section class="widget-counter relative">
+    <img src="~/vitour/assets/images/page/couter-top.png" alt="image" class="counter-top">
+    <img src="~/vitour/assets/images/page/counter-bottom.png" alt="image" class="counter-bottom">
+    <div class="tf-container">
+        <div class="row mb-50">
+            <div class="col-lg-9 flex-three cta-wrap">
+                <div class="image fadeInLeft wow">
+                    <img src="@ctaImageUrl" alt="Image">
+                </div>
+                <div class="content">
+                    <h2 class="title-call text-white mb-18 fadeInUp wow">@ctaTitle</h2>
+                    <p class="des text-white fadeInUp wow">@ctaDescription</p>
+                </div>
+            </div>
+            <div class="col-lg-3">
+                <div class="callt-to-action-button text-end fadeInRight wow">
+                    <a href="@ctaButtonUrl" class="get-call">@ctaButtonText</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb--20em relative z-index3">
+            <div class="col-6 col-lg-3 wow fadeInUp animated" data-wow-delay="0.1s">
+                <div class="tf-counter center tf-countto">
+                    <div class="icon mb-32"><i class="icon-Group-1000002926"></i></div>
+                    <div class="number-counter" data-to="@Model.HappyTraveller" data-speed="2000" data-waypoint-active="yes">
+                        @Model.HappyTraveller
+                    </div>
+                    <span class="line"></span>
+                    <p class="title-counter">@L["Home.CounterStats.HappyTravellerLine1"]<br>@L["Home.CounterStats.HappyTravellerLine2"]</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 wow fadeInUp animated" data-wow-delay="0.2s">
+                <div class="tf-counter center tf-countto">
+                    <div class="icon mb-32"><i class="icon-Group-1000002928"></i></div>
+                    <div class="number-counter percen" data-to="@positiveReviewValue" data-speed="2000" data-waypoint-active="yes">
+                        @positiveReviewValue%
+                    </div>
+                    <span class="line"></span>
+                    <p class="title-counter">@L["Home.CounterStats.TotalPositiveReviewsLine1"]<br>@L["Home.CounterStats.TotalPositiveReviewsLine2"]</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 wow fadeInUp animated" data-wow-delay="0.3s">
+                <div class="tf-counter center tf-countto">
+                    <div class="icon mb-32"><i class="icon-Group-1000002930"></i></div>
+                    <div class="number-counter plus" data-to="@Model.TourCompleted" data-speed="2000" data-waypoint-active="yes">
+                        @Model.TourCompleted+
+                    </div>
+                    <span class="line"></span>
+                    <p class="title-counter">@L["Home.CounterStats.TourCompletedLine1"]<br>@L["Home.CounterStats.TourCompletedLine2"]</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-lg-3 wow fadeInUp animated" data-wow-delay="0.4s">
+                <div class="tf-counter center tf-countto">
+                    <div class="icon mb-32"><i class="icon-Group-1000002927"></i></div>
+                    <div class="number-counter" data-to="@Model.AwardsWinning" data-speed="2000" data-waypoint-active="yes">
+                        @Model.AwardsWinning
+                    </div>
+                    <span class="line"></span>
+                    <p class="title-counter">@L["Home.CounterStats.AwardsWinningLine1"]<br>@L["Home.CounterStats.AwardsWinningLine2"]</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

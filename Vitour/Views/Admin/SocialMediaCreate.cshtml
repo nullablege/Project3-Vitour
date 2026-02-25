@@ -1,0 +1,24 @@
+@model Vitour.Dtos.SocialMediaDtos.CreateSocialMediaDto
+
+<div class="inner-header mb-40">
+    <h3 class="title">Create Social Media</h3>
+</div>
+
+<div class="widget-dash-board">
+    <form asp-action="SocialMediaCreate" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <div class="input-wrap mb-20">
+            <label>Name</label>
+            <input asp-for="SocialMediaName">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Icon Class</label>
+            <input asp-for="SocialMediaIcon">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Url</label>
+            <input asp-for="SocialMediaUrl">
+        </div>
+        <button type="submit" class="btn-main"><p class="btn-main-text">Save</p></button>
+    </form>
+</div>

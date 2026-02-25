@@ -1,0 +1,79 @@
+﻿@{
+    var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.Name;
+}
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="@currentCulture" lang="@currentCulture">
+
+<head>
+    <meta charset="utf-8">
+    <title>@L["Layout.Title"]</title>
+
+    <meta name="author" content="themesflat.com">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+    <link rel="stylesheet" href="~/vitour/app/css/app.css">
+    <link rel="stylesheet" type="text/css" href="~/vitour/app/css/magnific-popup.css">
+    <link rel="stylesheet" type="text/css" href="~/vitour/app/css/jquery.fancybox.min.css">
+    <link rel="stylesheet" type="text/css" href="~/vitour/app/css/textanimation.css">
+
+    <link rel="shortcut icon" href="~/vitour/assets/images/favico.png">
+                        <link rel="apple-touch-icon-precomposed" href="~/vitour/assets/images/favico.png">
+
+</head>
+
+<body class="body header-fixed counter-scroll">
+
+    <div class="preload preload-container">
+        <svg class="pl" width="240" height="240" viewBox="0 0 240 240">
+            <circle class="pl__ring pl__ring--a" cx="120" cy="120" r="105" fill="none" stroke="#000" stroke-width="20"
+                stroke-dasharray="0 660" stroke-dashoffset="-330" stroke-linecap="round"></circle>
+            <circle class="pl__ring pl__ring--b" cx="120" cy="120" r="35" fill="none" stroke="#000" stroke-width="20"
+                stroke-dasharray="0 220" stroke-dashoffset="-110" stroke-linecap="round"></circle>
+            <circle class="pl__ring pl__ring--c" cx="85" cy="120" r="70" fill="none" stroke="#000" stroke-width="20"
+                stroke-dasharray="0 440" stroke-linecap="round"></circle>
+            <circle class="pl__ring pl__ring--d" cx="155" cy="120" r="70" fill="none" stroke="#000" stroke-width="20"
+                stroke-dasharray="0 440" stroke-linecap="round"></circle>
+        </svg>
+    </div>
+
+    <div id="wrapper">
+        <div id="pagee" class="clearfix">
+           @await Component.InvokeAsync("Header")
+            <main id="main">
+
+								@RenderBody()
+
+            </main>
+
+            @await Component.InvokeAsync("Footer")
+        </div>
+    </div>
+
+    <a id="scroll-top" class="button-go"></a>
+
+    @await Component.InvokeAsync("Offcanvas")
+
+    <script src="~/vitour/app/js/jquery.min.js"></script>
+    <script src="~/vitour/app/js/jquery.nice-select.min.js"></script>
+    <script src="~/vitour/app/js/bootstrap.min.js"></script>
+    <script src="~/vitour/app/js/swiper-bundle.min.js"></script>
+    <script src="~/vitour/app/js/swiper.js"></script>
+    <script src="~/vitour/app/js/plugin.js"></script>
+    <script src="~/vitour/app/js/count-down.js"></script>
+    <script src="~/vitour/app/js/countto.js"></script>
+    <script src="~/vitour/app/js/jquery.fancybox.js"></script>
+    <script src="~/vitour/app/js/jquery.magnific-popup.min.js"></script>
+    <script src="~/vitour/app/js/price-ranger.js"></script>
+    <script src="~/vitour/app/js/textanimation.js"></script>
+    <script src="~/vitour/app/js/wow.min.js"></script>
+    <script src="~/vitour/app/js/shortcodes.js"></script>
+    <script src="~/vitour/app/js/main.js"></script>
+    <script src="~/vitour/app/js/culture-switcher.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>
+

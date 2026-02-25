@@ -1,0 +1,52 @@
+@model List<Vitour.Dtos.ActivityDtos.ResultActivityDto>
+
+@{
+    var iconMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+    {
+        { "Outdoor", "icon-Group-22" },
+        { "Water Sports", "icon-Group-31" },
+        { "Aerial", "icon-fishing-1" },
+        { "Cultural", "icon-Group-4" },
+        { "Adventure", "icon-adventure-1" },
+        { "Nature", "icon-river-1" }
+    };
+}
+
+<div class="inner-header mb-40">
+    <h3 class="title">Activities</h3>
+        <h3>Localization'dan dolayı burası şuan işlevsiz </h3>
+</div>
+
+<div class="widget-dash-board">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Icon</th>
+                    <th>Subject</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    var iconClass = iconMap.TryGetValue(item.ActivitiesSubject, out var value) ? value : "icon-Group-22";
+                    <tr>
+                        <td><i class="@iconClass"></i></td>
+                        <td>@item.ActivitiesSubject</td>
+                        <td>@item.ActivitiesTitle</td>
+                        <td>@(item.ActivitiesStatus ? "Active" : "Passive")</td>
+                        <td>
+                            @if (!string.IsNullOrWhiteSpace(item.ActivityId))
+                            {
+                                <a href="@Url.Action("ActivityEdit", "Admin", new { id = item.ActivityId })" class="btn-main"><p class="btn-main-text">Edit</p></a>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

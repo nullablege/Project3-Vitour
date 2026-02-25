@@ -1,0 +1,37 @@
+@model AdminSearchFormEditViewModel
+
+<div class="inner-header mb-40">
+    <h3 class="title">Search Form</h3>
+</div>
+
+<div class="widget-dash-board">
+    <form asp-action="SearchForm" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="SearchFormId" />
+        <div class="input-wrap mb-20"><label>Destination Label</label><input asp-for="DestinationLabel"></div>
+        <div class="input-wrap mb-20"><label>Destination Default</label><input asp-for="DestinationDefaultValue"></div>
+        <div class="input-wrap mb-20"><label>Destination Options</label><textarea asp-for="DestinationOptionsText" rows="4"></textarea></div>
+        <div class="input-wrap mb-20"><label>Type Label</label><input asp-for="TypeLabel"></div>
+        <div class="input-wrap mb-20"><label>Type Default</label><input asp-for="TypeDefaultValue"></div>
+        <div class="input-wrap mb-20"><label>Type Options</label><textarea asp-for="TypeOptionsText" rows="4"></textarea></div>
+        <div class="input-wrap mb-20"><label>Duration Label</label><input asp-for="DurationLabel"></div>
+        <div class="input-wrap mb-20"><label>Duration Default</label><input asp-for="DurationDefaultValue"></div>
+        <div class="input-wrap mb-20"><label>Duration Options</label><textarea asp-for="DurationOptionsText" rows="4"></textarea></div>
+        <div class="input-wrap mb-20"><label>Guests Label</label><input asp-for="GuestsLabel"></div>
+        <div class="input-wrap mb-20"><label>Guests Default</label><input asp-for="GuestsDefaultValue" type="number"></div>
+        <div class="input-wrap mb-20"><label>Search Button Text</label><input asp-for="SearchButtonText"></div>
+        <div class="input-wrap mb-20"><label>Price Filter Label</label><input asp-for="PriceFilterLabel"></div>
+        <div class="input-wrap mb-20"><label>Language Label</label><input asp-for="LanguageLabel"></div>
+        <div class="input-wrap mb-20"><label>Language Default</label><input asp-for="LanguageDefaultValue"></div>
+        <div class="input-wrap mb-20"><label>Language Options</label><textarea asp-for="LanguageOptionsText" rows="4"></textarea></div>
+        <div class="input-wrap mb-20"><label>Month Label</label><input asp-for="MonthLabel"></div>
+        <div class="input-wrap mb-20"><label>Month Default</label><input asp-for="MonthDefaultValue"></div>
+        <div class="input-wrap mb-20"><label>Month Options</label><textarea asp-for="MonthOptionsText" rows="4"></textarea></div>
+        <div class="input-wrap mb-20"><label>Stay Duration Label</label><input asp-for="StayDurationLabel"></div>
+        <div class="input-wrap mb-20"><label>Stay Duration Default</label><input asp-for="StayDurationDefaultValue"></div>
+        <div class="input-wrap mb-20"><label>Stay Duration Options</label><textarea asp-for="StayDurationOptionsText" rows="4"></textarea></div>
+        <div class="input-wrap mb-20"><label>Facility Options</label><textarea asp-for="FacilityOptionsText" rows="4"></textarea></div>
+        <div class="checkbox mb-20"><input asp-for="IsStatus" type="checkbox"><label asp-for="IsStatus">Active</label></div>
+        <button type="submit" class="btn-main"><p class="btn-main-text">Save</p></button>
+    </form>
+</div>

@@ -1,0 +1,59 @@
+@model BannerContactViewModel
+
+@{
+    string NormalizeAssetUrl(string value, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return fallback;
+        }
+
+        if (value.StartsWith("~/", StringComparison.Ordinal))
+        {
+            return value[1..];
+        }
+
+        if (value.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"/vitour{value}";
+        }
+
+        return value;
+    }
+
+    var videoUrl = string.IsNullOrWhiteSpace(Model.VideoUrl) ? "#" : Model.VideoUrl;
+    var contactEmail = string.IsNullOrWhiteSpace(Model.ContactEmail) ? "info@vitour.com" : Model.ContactEmail;
+    var imageUrl = NormalizeAssetUrl(Model.ImageUrl, "/vitour/assets/images/page/ewewe1.png");
+    var maskImageUrl = NormalizeAssetUrl(Model.MaskImageUrl, "/vitour/assets/images/page/vector2.png");
+}
+
+<section class="widget-banner-contact relative">
+    <div class="tf-container">
+        <div class="row z-index3 relative">
+            <div class="col-lg-7 content-banner-contact">
+                <div class="mb-32">
+                    <span class="sub-title-heading text-main mb-15 font-yes fs-28-46 wow fadeInUp animated">
+                        @L["Home.BannerContact.Subtitle"]
+                    </span>
+                    <h2 class="title-heading text-white wow fadeInUp animated">@L["Home.BannerContact.Title"]</h2>
+                </div>
+                <div class="flex-three">
+                    <div class="video-wrap wow fadeInUp animated">
+                        <a href="@videoUrl" class="widget-icon-video flex-five widget-videos">
+                            <i class="icon-Polygon-4"></i>
+                        </a>
+                    </div>
+                    <address class="wow fadeInUp animated">
+                        @L["Home.BannerContact.ContactUsAt"] <a href="mailto:@contactEmail">@contactEmail</a><br>
+                    </address>
+                </div>
+                <img src="@maskImageUrl" alt="image" class="mask-icon-banner">
+            </div>
+            <div class="col-lg-5">
+                <div class="image-banner-contact">
+                    <img src="@imageUrl" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

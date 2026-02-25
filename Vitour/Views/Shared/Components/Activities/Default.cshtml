@@ -1,0 +1,97 @@
+@model List<ActivitiesViewModel>
+
+@{
+    var items = new List<(string Key, string IconClass, string ImageUrl)>
+    {
+        ("Outdoor", "icon-Group-22", "https://themesflat.co/html/vitour/assets/images/page/1.jpg"),
+        ("WaterSports", "icon-Group-31", "https://themesflat.co/html/vitour/assets/images/page/1.jpg"),
+        ("Aerial", "icon-fishing-1", "https://themesflat.co/html/vitour/assets/images/page/1.jpg"),
+        ("Cultural", "icon-Group-4", "https://themesflat.co/html/vitour/assets/images/page/1.jpg"),
+        ("Adventure", "icon-adventure-1", "https://themesflat.co/html/vitour/assets/images/page/1.jpg"),
+        ("Nature", "icon-river-1", "https://themesflat.co/html/vitour/assets/images/page/1.jpg")
+    };
+}
+
+<section class="relative tf-widget-activities pd-main overflow-hidden">
+    <img src="~/vitour/assets/images/page/mask-activiti.png" alt="image" class="mask-top">
+    <img src="~/vitour/assets/images/page/mask-print-2.png" alt="image" class="mask-bottom">
+    <div class="tf-container">
+        <div class="row z-index3 relative">
+            <div class="col-lg-12 mb-60">
+                <div class="clip-text">@L["Home.Activities.ClipTitle"]</div>
+            </div>
+            <div class="col-lg-12">
+                @if (items.Count == 0)
+                {
+                    <div class="center pt-40 pb-40">
+                        <h3>@L["Home.Activities.Empty"]</h3>
+                    </div>
+                }
+                else
+                {
+                    <ul class="nav nav-tabs-activities justify-content-center" id="activitiesTablist" role="tablist">
+                        @for (var i = 0; i < items.Count; i++)
+                        {
+                            var item = items[i];
+                            var tabId = $"activities-tab-{i}";
+                            var tabPaneId = $"activities-tab-pane-{i}";
+                            var itemKeyPrefix = $"Home.Activities.{item.Key}";
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link @(i == 0 ? "active" : string.Empty)" id="@tabId" data-bs-toggle="tab"
+                                        data-bs-target="#@tabPaneId" type="button" role="tab"
+                                        aria-controls="@tabPaneId" aria-selected="@(i == 0 ? "true" : "false")">
+                                    <span class="icon flex-five">
+                                        <i class="@item.IconClass"></i>
+                                    </span>
+                                    <span>@L[$"{itemKeyPrefix}.Label"]</span>
+                                </button>
+                            </li>
+                        }
+                    </ul>
+                    <div class="tab-content mt-44" id="activitiesTabContent">
+                        @for (var i = 0; i < items.Count; i++)
+                        {
+                            var item = items[i];
+                            var tabId = $"activities-tab-{i}";
+                            var tabPaneId = $"activities-tab-pane-{i}";
+                            var itemKeyPrefix = $"Home.Activities.{item.Key}";
+                            <div class="tab-pane fade @(i == 0 ? "show active" : string.Empty)" id="@tabPaneId" role="tabpanel"
+                                 aria-labelledby="@tabId" tabindex="0">
+                                <div class="tabs-activities-content flex">
+                                    <div class="activities-image">
+                                        <img src="@item.ImageUrl" alt="Image">
+                                    </div>
+                                    <div class="activities-content relative">
+                                        <span class="sub-title text-white">@L[$"{itemKeyPrefix}.Label"]</span>
+                                        <h3 class="title-activitis text-white mb-60">@L[$"{itemKeyPrefix}.Title"]</h3>
+                                        <div class="flex-three mb-30">
+                                            <div class="flex-three text-white icon-list-wrap">
+                                                <div class="icon">
+                                                    <i class="icon-Page-1"></i>
+                                                </div>
+                                                <span class="icon-lists">@L[$"{itemKeyPrefix}.Section1"]</span>
+                                            </div>
+                                            <div class="flex-three text-white icon-list-wrap">
+                                                <div class="icon">
+                                                    <i class="icon-rubber-ring-1"></i>
+                                                </div>
+                                                <span class="icon-lists">@L[$"{itemKeyPrefix}.Section2"]</span>
+                                            </div>
+                                        </div>
+                                        <div class="flex-three btn-wrap-activitis">
+                                            <a href="#" class="icon-activitis flex-five">
+                                                <i class="icon-Vector-21"></i>
+                                            </a>
+                                            <a href="#" class="text-white get-start">@L["Home.Activities.GetStarted"]</a>
+                                        </div>
+                                        <img src="~/vitour/assets/images/page/mask-tap.png" alt="image" class="mask-tab">
+                                    </div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

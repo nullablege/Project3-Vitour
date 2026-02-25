@@ -1,0 +1,43 @@
+@model List<Vitour.Dtos.TourDtos.ResultTourDto>
+
+<div class="inner-header mb-40">
+    <h3 class="title">Tours</h3>
+    <a href="@Url.Action("TourCreate", "Admin")" class="btn-main"><p class="btn-main-text">Create</p></a>
+</div>
+
+<div class="widget-dash-board">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Days</th>
+                    <th>Capacity</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.DayCount</td>
+                        <td>@item.Capacity</td>
+                        <td>@item.Price</td>
+                        <td>@(item.IsStatus ? "Active" : "Passive")</td>
+                        <td class="flex-three">
+                            <a href="@Url.Action("TourEdit", "Admin", new { id = item.TourId })" class="btn-main"><p class="btn-main-text">Edit</p></a>
+                            <form asp-action="TourDelete" asp-controller="Admin" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.TourId" />
+                                <button type="submit" class="btn-main"><p class="btn-main-text">Delete</p></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

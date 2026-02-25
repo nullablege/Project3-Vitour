@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en-US" lang="en-US">
+<head>
+    <meta charset="utf-8">
+    <title>Vitour Admin</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+    <link rel="stylesheet" href="~/vitour/app/css/app.css">
+    <link rel="stylesheet" href="~/vitour/app/css/map.min.css">
+    <link rel="shortcut icon" href="~/vitour/assets/images/favico.png">
+    <style>
+        .sidebar-dashboard {
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .sidebar-dashboard .db-menu {
+            padding-bottom: 120px;
+        }
+    </style>
+</head>
+<body class="body header-fixed">
+    <div class="preload preload-container">
+        <svg class="pl" width="240" height="240" viewBox="0 0 240 240">
+            <circle class="pl__ring pl__ring--a" cx="120" cy="120" r="105" fill="none" stroke="#000" stroke-width="20" stroke-dasharray="0 660" stroke-dashoffset="-330" stroke-linecap="round"></circle>
+            <circle class="pl__ring pl__ring--b" cx="120" cy="120" r="35" fill="none" stroke="#000" stroke-width="20" stroke-dasharray="0 220" stroke-dashoffset="-110" stroke-linecap="round"></circle>
+            <circle class="pl__ring pl__ring--c" cx="85" cy="120" r="70" fill="none" stroke="#000" stroke-width="20" stroke-dasharray="0 440" stroke-linecap="round"></circle>
+            <circle class="pl__ring pl__ring--d" cx="155" cy="120" r="70" fill="none" stroke="#000" stroke-width="20" stroke-dasharray="0 440" stroke-linecap="round"></circle>
+        </svg>
+    </div>
+
+    <div id="wrapper">
+        <div id="pagee" class="clearfix">
+            <div class="sidebar-dashboard">
+                <div class="db-logo">
+                    <a href="@Url.Action("Index", "Home")"><img src="~/vitour/assets/images/favico.png" alt="Logo"><span>Vitour</span></a>
+                </div>
+                @{
+                    var currentAction = ViewContext.RouteData.Values["action"]?.ToString() ?? string.Empty;
+                    string MenuItemClass(params string[] actions)
+                    {
+                        for (var i = 0; i < actions.Length; i++)
+                        {
+                            if (string.Equals(actions[i], currentAction, StringComparison.OrdinalIgnoreCase))
+                            {
+                                return "active";
+                            }
+                        }
+
+                        return string.Empty;
+                    }
+                }
+                <div class="db-menu">
+                    <ul>
+                        <li class="@MenuItemClass("Dashboard")"><a href="@Url.Action("Dashboard","Admin")"><i class="icon-Vector-9"></i><span>Dashboard</span></a></li>
+                        <li class="@MenuItemClass("Tours", "TourCreate", "TourEdit")"><a href="@Url.Action("Tours","Admin")"><i class="icon-Group-81"></i><span>Tours</span></a></li>
+                        <li class="@MenuItemClass("Reservations")"><a href="@Url.Action("Reservations","Admin")"><i class="icon-Layer-2"></i><span>Reservations</span></a></li>
+                        <li class="@MenuItemClass("Reviews")"><a href="@Url.Action("Reviews","Admin")"><i class="icon-27"></i><span>Reviews</span></a></li>
+                        <li class="@MenuItemClass("Activities", "ActivityEdit")"><a href="@Url.Action("Activities","Admin")"><i class="icon-Group-22"></i><span>Activities</span></a></li>
+                        <li class="@MenuItemClass("Adventures", "AdventureEdit")"><a href="@Url.Action("Adventures","Admin")"><i class="icon-adventure-1"></i><span>Adventures</span></a></li>
+                        <li class="@MenuItemClass("Destinations", "DestinationCreate", "DestinationEdit")"><a href="@Url.Action("Destinations","Admin")"><i class="icon-map-1"></i><span>Destinations</span></a></li>
+                        <li class="@MenuItemClass("OfferPackages", "OfferPackageCreate", "OfferPackageEdit")"><a href="@Url.Action("OfferPackages","Admin")"><i class="icon-14"></i><span>Offer Packages</span></a></li>
+                        <li class="@MenuItemClass("HeroSliders", "HeroSliderCreate", "HeroSliderEdit")"><a href="@Url.Action("HeroSliders","Admin")"><i class="icon-26"></i><span>Hero Sliders</span></a></li>
+                        <li class="@MenuItemClass("Blogs", "BlogCreate", "BlogEdit")"><a href="@Url.Action("Blogs","Admin")"><i class="icon-24"></i><span>Blogs</span></a></li>
+                        <li class="@MenuItemClass("Brands", "BrandCreate", "BrandEdit")"><a href="@Url.Action("Brands","Admin")"><i class="icon-10"></i><span>Brands</span></a></li>
+                        <li class="@MenuItemClass("Testimonials", "TestimonialCreate", "TestimonialEdit")"><a href="@Url.Action("Testimonials","Admin")"><i class="icon-Group-1000002944"></i><span>Testimonials</span></a></li>
+                        <li class="@MenuItemClass("SocialMedias", "SocialMediaCreate", "SocialMediaEdit")"><a href="@Url.Action("SocialMedias","Admin")"><i class="icon-icon-2"></i><span>Social Media</span></a></li>
+                        <li class="@MenuItemClass("BannerContact")"><a href="@Url.Action("BannerContact","Admin")"><i class="icon-mail"></i><span>Banner Contact</span></a></li>
+                        <li class="@MenuItemClass("CounterStats")"><a href="@Url.Action("CounterStats","Admin")"><i class="icon-Group-1000002927"></i><span>Counter Stats</span></a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="has-dashboard">
+                <header class="main-header flex">
+                    <div id="header">
+                        <div class="header-dashboard">
+                            <div class="tf-container full">
+                                <div class="row">
+                                    <div class="col-lg-12">
+                                        <div class="inner-container flex justify-space align-center">
+                                            <div class="header-search flex-three">
+                                                <div class="icon-bars">
+                                                    <i class="icon-Vector3"></i>
+                                                </div>
+                                                <form action="@Url.Action("Tours","Admin")" class="search-dashboard">
+                                                    <i class="icon-Vector5"></i>
+                                                    <input type="search" placeholder="Search tours">
+                                                </form>
+                                            </div>
+                                            <div class="header-account flex align-center">
+                                                <div class="dropdown account">
+                                                    <a href="@Url.Action("Index","Home")">
+                                                        <img src="~/vitour/assets/images/page/avata.jpg" alt="image">
+                                                    </a>
+                                                </div>
+                                                <div class="mobile-nav-toggler mobile-button">
+                                                    <i class="icon-bar"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <main id="main">
+                    <section class="profile-dashboard">
+                        @RenderBody()
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/vitour/app/js/jquery.min.js"></script>
+    <script src="~/vitour/app/js/jquery.nice-select.min.js"></script>
+    <script src="~/vitour/app/js/bootstrap.min.js"></script>
+    <script src="~/vitour/app/js/swiper-bundle.min.js"></script>
+    <script src="~/vitour/app/js/plugin.js"></script>
+    <script src="~/vitour/app/js/wow.min.js"></script>
+    <script src="~/vitour/app/js/shortcodes.js"></script>
+    <script src="~/vitour/app/js/main.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

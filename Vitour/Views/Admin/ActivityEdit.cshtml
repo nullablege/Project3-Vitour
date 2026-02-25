@@ -1,0 +1,37 @@
+@model Vitour.Dtos.ActivityDtos.UpdateActivityDto
+
+<div class="inner-header mb-40">
+    <h3 class="title">Edit Activity</h3>
+</div>
+
+<div class="widget-dash-board">
+    <form asp-action="ActivityEdit" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="ActivityId" />
+        <div class="input-wrap mb-20">
+            <label>Subject</label>
+            <input asp-for="ActivitiesSubject" readonly>
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Title</label>
+            <input asp-for="ActivitiesTitle">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Section 1</label>
+            <input asp-for="ActivitiesSection1">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Section 2</label>
+            <input asp-for="ActivitiesSection2">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Image Url</label>
+            <input asp-for="ActivitiesImageUrl">
+        </div>
+        <div class="checkbox mb-20">
+            <input asp-for="ActivitiesStatus" type="checkbox">
+            <label asp-for="ActivitiesStatus">Active</label>
+        </div>
+        <button type="submit" class="btn-main"><p class="btn-main-text">Save</p></button>
+    </form>
+</div>

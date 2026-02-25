@@ -1,0 +1,39 @@
+@model List<Vitour.Dtos.BrandDtos.ResultBrandDto>
+
+<div class="inner-header mb-40">
+    <h3 class="title">Brands</h3>
+    <a href="@Url.Action("BrandCreate", "Admin")" class="btn-main"><p class="btn-main-text">Create</p></a>
+</div>
+
+<div class="widget-dash-board">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Image</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.BrandName</td>
+                        <td><img src="@item.BrandImageUrl" alt="" style="max-width:120px;"></td>
+                        <td>@(item.BrandStatus ? "Active" : "Passive")</td>
+                        <td class="flex-three">
+                            <a href="@Url.Action("BrandEdit", "Admin", new { id = item.BrandId })" class="btn-main"><p class="btn-main-text">Edit</p></a>
+                            <form asp-action="BrandDelete" asp-controller="Admin" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.BrandId" />
+                                <button type="submit" class="btn-main"><p class="btn-main-text">Delete</p></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

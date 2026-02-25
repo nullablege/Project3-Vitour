@@ -1,0 +1,34 @@
+@model Vitour.Dtos.CounterStatsDtos.UpdateCounterStatsDto
+
+<div class="inner-header mb-40">
+    <h3 class="title">Counter Stats</h3>
+    <p class="des">CTA fields are static and locked.</p>
+</div>
+
+<div class="widget-dash-board">
+    <form asp-action="CounterStats" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="CounterStatsId" />
+        <div class="input-wrap mb-20">
+            <label>Happy Traveller</label>
+            <input asp-for="HappyTraveller" type="number">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Total Positive Reviews</label>
+            <input asp-for="TotalPositiveReviews" type="number" step="0.1">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Tour Completed</label>
+            <input asp-for="TourCompleted" type="number">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Awards Winning</label>
+            <input asp-for="AwardsWinning" type="number">
+        </div>
+        <div class="checkbox mb-20">
+            <input asp-for="IsStatus" type="checkbox">
+            <label asp-for="IsStatus">Active</label>
+        </div>
+        <button type="submit" class="btn-main"><p class="btn-main-text">Save</p></button>
+    </form>
+</div>

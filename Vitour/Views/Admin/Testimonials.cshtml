@@ -1,0 +1,41 @@
+@model List<Vitour.Dtos.TestimonialDtos.ResultTestimonialDto>
+
+<div class="inner-header mb-40">
+    <h3 class="title">Testimonials</h3>
+    <a href="@Url.Action("TestimonialCreate", "Admin")" class="btn-main"><p class="btn-main-text">Create</p></a>
+</div>
+
+<div class="widget-dash-board">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Title</th>
+                    <th>Comment</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.TestimonialName</td>
+                        <td>@item.TestimonialTitle</td>
+                        <td>@item.TestimonialComment</td>
+                        <td>@(item.TestimonialStatus ? "Active" : "Passive")</td>
+                        <td class="flex-three">
+                            <a href="@Url.Action("TestimonialEdit", "Admin", new { id = item.TestimonialId })" class="btn-main"><p class="btn-main-text">Edit</p></a>
+                            <form asp-action="TestimonialDelete" asp-controller="Admin" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.TestimonialId" />
+                                <button type="submit" class="btn-main"><p class="btn-main-text">Delete</p></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

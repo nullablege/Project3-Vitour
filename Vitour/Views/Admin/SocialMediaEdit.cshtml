@@ -1,0 +1,25 @@
+@model Vitour.Dtos.SocialMediaDtos.UpdateSocialMediaDto
+
+<div class="inner-header mb-40">
+    <h3 class="title">Edit Social Media</h3>
+</div>
+
+<div class="widget-dash-board">
+    <form asp-action="SocialMediaEdit" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="SocialMediaId" />
+        <div class="input-wrap mb-20">
+            <label>Name</label>
+            <input asp-for="SocialMediaName">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Icon Class</label>
+            <input asp-for="SocialMediaIcon">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Url</label>
+            <input asp-for="SocialMediaUrl">
+        </div>
+        <button type="submit" class="btn-main"><p class="btn-main-text">Save</p></button>
+    </form>
+</div>

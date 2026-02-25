@@ -1,0 +1,41 @@
+@model List<Vitour.Dtos.ReservationDtos.ResultReservationDto>
+
+<div class="inner-header mb-40">
+    <h3 class="title">Reservations</h3>
+</div>
+
+<div class="mb-20">
+    <a href="@Url.Action("ReservationsExportPdf", "Admin")" class="btn-main"><p class="btn-main-text">@L["Admin.Reservations.ExportPdf"]</p></a>
+</div>
+
+<div class="widget-dash-board">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Tour</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>People</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.TourTitle</td>
+                        <td>@item.NameSurname</td>
+                        <td>@item.Email</td>
+                        <td>@item.ReservationDate.ToString("dd.MM.yyyy")</td>
+                        <td>@item.ReservationTime</td>
+                        <td>@item.PersonCount</td>
+                        <td>@item.CreatedDate.ToString("dd.MM.yyyy HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

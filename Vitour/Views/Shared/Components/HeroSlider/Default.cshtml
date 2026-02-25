@@ -1,0 +1,80 @@
+@model List<HeroSliderModelViewModel>
+
+@{
+    var sliders = Model ?? new List<HeroSliderModelViewModel>();
+}
+
+<section class="slider relative">
+    <div class="swiper mySwiper">
+        <div class="swiper-wrapper">
+            @foreach (var x in sliders)
+            {
+                <div class="slider-home1 relative overflow-hidden swiper-slide">
+                    <div class="silider-image">
+                        <img src="@x.BackgroundImageUrl" alt="Image" class="image-slide">
+                        <img src="@x.MaskImageUrl" alt="Image" class="mask-slide">
+                        <img src="@x.MaskFlyImageUrl" alt="Image" class="mask-flane">
+                        <div class="booking-title tf-anime-rorate">
+                            <p class="booking">Booking</p>
+                            <span></span>
+                        </div>
+                    </div>
+                    <div class="slider-content">
+                        <div class="tf-container">
+                            <div class="row">
+                                <div class="col-lg-8">
+                                    <span class="sub-title text-main font-yes fs-28-46 fadeInDown wow">@x.Subtitle</span>
+                                    <h1 class="title-slide text-white mb-32 fadeInDown wow">
+                                        @x.Title
+                                        <span class="animationtext clip text-main">
+                                            <span class="cd-words-wrapper">
+                                                @foreach (var y in x.AnimatedWords ?? new List<string>())
+                                                {
+                                                    <span class="item-text is-hidden">@y</span>
+                                                }
+                                            </span>
+                                        </span>
+                                    </h1>
+                                    <p class="des text-white mb-45 fadeInDown wow">
+                                        @x.Description
+                                    </p>
+                                    <div class="btn-group">
+                                        @foreach (var z in x.Buttons ?? new List<HeroButtonViewModel>())
+                                        {
+                                            if (z.IsPrimary)
+                                            {
+                                                <a href="@z.Url" class="btn-main fadeInDown wow">
+                                                    <p class="btn-main-text">@z.Text</p>
+                                                    @if (!string.IsNullOrWhiteSpace(z.IconClass))
+                                                    {
+                                                        <p class="iconer">
+                                                            <i class="@z.IconClass"></i>
+                                                        </p>
+                                                    }
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <a href="@z.Url" class="btn-w-wa fadeInDown wow">
+                                                    @z.Text
+                                                    @if (!string.IsNullOrWhiteSpace(z.IconClass))
+                                                    {
+                                                        <i class="@z.IconClass"></i>
+                                                    }
+                                                </a>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+        <div class="btn-nex-prev">
+            <div class="swiper-button-next  next-home1"></div>
+            <div class="swiper-button-prev  prev-home1"></div>
+        </div>
+    </div>
+</section>

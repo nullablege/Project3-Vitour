@@ -1,0 +1,45 @@
+@model AdminDashboardViewModel
+
+<div class="inner-header mb-40">
+    <h3 class="title">Dashboard</h3>
+    <p class="des">Content overview</p>
+</div>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="widget-dash-board">
+            <h5>Total Tours</h5>
+            <h3>@Model.TotalTourCount</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="widget-dash-board">
+            <h5>Total Blogs</h5>
+            <h3>@Model.TotalBlogCount</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="widget-dash-board">
+            <h5>Total Reservations</h5>
+            <h3>@Model.TotalReservationCount</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="widget-dash-board">
+            <h5>Pending Reviews</h5>
+            <h3>@Model.PendingReviewCount</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="widget-dash-board">
+            <h5>Total Brands</h5>
+            <h3>@Model.TotalBrandCount</h3>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="widget-dash-board">
+            <h5>Total Destinations</h5>
+            <h3>@Model.TotalDestinationCount</h3>
+        </div>
+    </div>
+</div>

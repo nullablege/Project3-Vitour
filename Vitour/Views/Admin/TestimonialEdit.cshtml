@@ -1,0 +1,33 @@
+@model Vitour.Dtos.TestimonialDtos.UpdateTestimonialDto
+
+<div class="inner-header mb-40">
+    <h3 class="title">Edit Testimonial</h3>
+</div>
+
+<div class="widget-dash-board">
+    <form asp-action="TestimonialEdit" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="TestimonialId" />
+        <div class="input-wrap mb-20">
+            <label>Name</label>
+            <input asp-for="TestimonialName">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Title</label>
+            <input asp-for="TestimonialTitle">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Comment</label>
+            <textarea asp-for="TestimonialComment" rows="4"></textarea>
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Image Url</label>
+            <input asp-for="TestimonialImageUrl">
+        </div>
+        <div class="checkbox mb-20">
+            <input asp-for="TestimonialStatus" type="checkbox">
+            <label asp-for="TestimonialStatus">Active</label>
+        </div>
+        <button type="submit" class="btn-main"><p class="btn-main-text">Save</p></button>
+    </form>
+</div>

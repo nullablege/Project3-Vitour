@@ -1,0 +1,50 @@
+@model AdminAdventureFormViewModel
+
+<div class="inner-header mb-40">
+    <h3 class="title">Create Adventure</h3>
+</div>
+
+<div class="widget-dash-board">
+    <form asp-action="AdventureCreate" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <div class="input-wrap mb-20">
+            <label>Type</label>
+            <select asp-for="AdventureElementType" class="form-control">
+                <option>Glacier Trekking</option>
+                <option>Bungee Jumping</option>
+                <option>Wildlife Safari</option>
+                <option>Northern Lights</option>
+            </select>
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Tour</label>
+            <select asp-for="TourId" class="form-control">
+                @foreach (var tourOption in Model.TourOptions ?? new List<AdminSelectOptionViewModel>())
+                {
+                    <option value="@tourOption.Value">@tourOption.Text</option>
+                }
+            </select>
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Location Text</label>
+            <input asp-for="AdventureElementLocation">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Tour Count</label>
+            <input asp-for="AdventureElementTourCount" type="number">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Price</label>
+            <input asp-for="AdventureElementPrice" type="number">
+        </div>
+        <div class="input-wrap mb-20">
+            <label>Image Url</label>
+            <input asp-for="ImageUrl">
+        </div>
+        <div class="checkbox mb-20">
+            <input asp-for="AdventureElementStatus" type="checkbox">
+            <label asp-for="AdventureElementStatus">Active</label>
+        </div>
+        <button type="submit" class="btn-main"><p class="btn-main-text">Save</p></button>
+    </form>
+</div>

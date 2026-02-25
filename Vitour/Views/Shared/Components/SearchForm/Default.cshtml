@@ -1,0 +1,360 @@
+@model SearchFormViewModel
+
+@{
+    var destinationOptions = Model.DestinationOptions ?? new List<string>();
+    var typeOptions = Model.TypeOptions ?? new List<string>();
+    var durationOptions = Model.DurationOptions ?? new List<string>();
+    var languageOptions = Model.LanguageOptions ?? new List<string>();
+    var monthOptions = Model.MonthOptions ?? new List<string>();
+    var stayDurationOptions = Model.StayDurationOptions ?? new List<string>();
+    var facilityOptions = Model.FacilityOptions ?? new List<string>();
+
+    var defaultDestinationText = L["SearchForm.DestinationDefault"].Value;
+    var defaultTypeText = L["SearchForm.TypeDefault"].Value;
+    var defaultDurationText = L["SearchForm.DurationDefault"].Value;
+    var defaultLanguageText = L["SearchForm.LanguageDefault"].Value;
+    var defaultMonthText = L["SearchForm.MonthDefault"].Value;
+    var defaultStayDurationText = L["SearchForm.StayDurationDefault"].Value;
+    var defaultSearchButtonText = L["SearchForm.SearchButton"].Value;
+    var defaultDestinationLabelText = L["SearchForm.DestinationLabel"].Value;
+    var defaultTypeLabelText = L["SearchForm.TypeLabel"].Value;
+    var defaultDurationLabelText = L["SearchForm.DurationLabel"].Value;
+    var defaultGuestsLabelText = L["SearchForm.GuestsLabel"].Value;
+    var defaultLanguageLabelText = L["SearchForm.LanguageLabel"].Value;
+    var defaultMonthLabelText = L["SearchForm.MonthLabel"].Value;
+    var defaultStayDurationLabelText = L["SearchForm.StayDurationLabel"].Value;
+    var defaultPriceFilterLabelText = L["SearchForm.PriceFilterLabel"].Value;
+    var destinationDefaultValue = string.IsNullOrWhiteSpace(Model.DestinationDefaultValue) ? defaultDestinationText : Model.DestinationDefaultValue;
+    var typeDefaultValue = string.IsNullOrWhiteSpace(Model.TypeDefaultValue) ? defaultTypeText : Model.TypeDefaultValue;
+    var durationDefaultValue = string.IsNullOrWhiteSpace(Model.DurationDefaultValue) ? defaultDurationText : Model.DurationDefaultValue;
+    var languageDefaultValue = string.IsNullOrWhiteSpace(Model.LanguageDefaultValue) ? defaultLanguageText : Model.LanguageDefaultValue;
+    var monthDefaultValue = string.IsNullOrWhiteSpace(Model.MonthDefaultValue) ? defaultMonthText : Model.MonthDefaultValue;
+    var stayDurationDefaultValue = string.IsNullOrWhiteSpace(Model.StayDurationDefaultValue) ? defaultStayDurationText : Model.StayDurationDefaultValue;
+    var searchButtonText = string.IsNullOrWhiteSpace(Model.SearchButtonText) ? defaultSearchButtonText : Model.SearchButtonText;
+    var destinationLabel = string.IsNullOrWhiteSpace(Model.DestinationLabel) ? defaultDestinationLabelText : Model.DestinationLabel;
+    var typeLabel = string.IsNullOrWhiteSpace(Model.TypeLabel) ? defaultTypeLabelText : Model.TypeLabel;
+    var durationLabel = string.IsNullOrWhiteSpace(Model.DurationLabel) ? defaultDurationLabelText : Model.DurationLabel;
+    var guestsLabel = string.IsNullOrWhiteSpace(Model.GuestsLabel) ? defaultGuestsLabelText : Model.GuestsLabel;
+    var languageLabel = string.IsNullOrWhiteSpace(Model.LanguageLabel) ? defaultLanguageLabelText : Model.LanguageLabel;
+    var monthLabel = string.IsNullOrWhiteSpace(Model.MonthLabel) ? defaultMonthLabelText : Model.MonthLabel;
+    var stayDurationLabel = string.IsNullOrWhiteSpace(Model.StayDurationLabel) ? defaultStayDurationLabelText : Model.StayDurationLabel;
+    var priceFilterLabel = string.IsNullOrWhiteSpace(Model.PriceFilterLabel) ? defaultPriceFilterLabelText : Model.PriceFilterLabel;
+    var archiveUrl = Url.Action("Archive", "Tour");
+    var destinationDefaultCandidates = new[] { "Destination", defaultDestinationText, destinationDefaultValue, destinationLabel }
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .Select(x => x.Trim())
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .ToList();
+    var typeDefaultCandidates = new[] { "Booking Type", defaultTypeText, typeDefaultValue, typeLabel }
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .Select(x => x.Trim())
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .ToList();
+    var durationDefaultCandidates = new[] { "2-4 days tour", defaultDurationText, durationDefaultValue, durationLabel }
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .Select(x => x.Trim())
+        .Distinct(StringComparer.OrdinalIgnoreCase)
+        .ToList();
+}
+
+<div class="mt--82 z-index4 relative fadeInUp wow">
+    <div class="tf-container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="search-form-widget-slider relative">
+                    <form action="@archiveUrl" id="search-form-slider" method="get">
+                        <input type="hidden" name="destination" id="search-form-destination">
+                        <input type="hidden" name="type" id="search-form-type">
+                        <input type="hidden" name="duration" id="search-form-duration">
+                        <input type="hidden" name="guests" id="search-form-guests">
+                        <input type="hidden" name="minPrice" id="search-form-min-price">
+                        <input type="hidden" name="maxPrice" id="search-form-max-price">
+                        <div class="flex wd-search">
+                            <div class="form-group flex">
+                                <i class="icon-18"></i>
+                                <div class="search-bar-group">
+                                    <label>@destinationLabel</label>
+                                    <div class="nice-select" tabindex="0">
+                                        <span class="current">@destinationDefaultValue</span>
+                                        <ul class="list">
+                                            <li data-value="@destinationDefaultValue" class="option selected">@destinationDefaultValue</li>
+                                            @for (var i = 0; i < destinationOptions.Count; i++)
+                                            {
+                                                var option = destinationOptions[i];
+                                                <li data-value="@option" class="option">@option</li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group flex">
+                                <i class="icon-hiking-1-1"></i>
+                                <div class="search-bar-group">
+                                    <label>@typeLabel</label>
+                                    <div class="nice-select" tabindex="0">
+                                        <span class="current">@typeDefaultValue</span>
+                                        <ul class="list">
+                                            <li data-value="@typeDefaultValue" class="option selected">@typeDefaultValue</li>
+                                            @for (var i = 0; i < typeOptions.Count; i++)
+                                            {
+                                                var option = typeOptions[i];
+                                                <li data-value="@option" class="option">@option</li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group flex">
+                                <i class="icon-time-left"></i>
+                                <div class="search-bar-group">
+                                    <label>@durationLabel</label>
+                                    <div class="nice-select" tabindex="0">
+                                        <span class="current">@durationDefaultValue</span>
+                                        <ul class="list">
+                                            <li data-value="@durationDefaultValue" class="option selected">@durationDefaultValue</li>
+                                            @for (var i = 0; i < durationOptions.Count; i++)
+                                            {
+                                                var option = durationOptions[i];
+                                                <li data-value="@option" class="option">@option</li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group flex">
+                                <i class="icon-user"></i>
+                                <div class="search-bar-group">
+                                    <label>@guestsLabel</label>
+                                    <input type="text" value="@Model.GuestsDefaultValue">
+                                </div>
+                            </div>
+                            <div class="form-group flex-two">
+                                <div class="icon-icon-filter">
+                                    <i class="icon-14"></i>
+                                </div>
+                                <button type="submit" class="btn-search"><i class="icon-Vector5"></i>@searchButtonText</button>
+                            </div>
+                        </div>
+                        <div class="wd-search-form">
+                            <div class="input-group-grid">
+                                <fieldset class="group-select relative">
+                                    <label>@priceFilterLabel</label>
+                                    <div class="widget widget-price">
+                                        <div id="slider-range"></div>
+                                        <div class="slider-labels">
+                                            <div>
+                                                <input type="hidden" name="min-value" value="">
+                                                <input type="hidden" name="max-value" value="">
+                                            </div>
+                                            <div class="caption flex-three">
+                                                <p class="price-range">@L["SearchForm.PriceLabel"]</p>
+                                                <div class="number-range">
+                                                    <span id="slider-range-value1"></span>
+                                                    <span id="slider-range-value2"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <fieldset class="group-select relative input-npd">
+                                    <div class="search-bar-group relative">
+                                        <label>@languageLabel</label>
+                                        <div class="nice-select" tabindex="0">
+                                            <span class="current">@languageDefaultValue</span>
+                                            <ul class="list">
+                                                @if (languageOptions.Count == 0)
+                                                {
+                                                    <li data-value="@languageDefaultValue" class="option selected">@languageDefaultValue</li>
+                                                }
+                                                else
+                                                {
+                                                    for (var i = 0; i < languageOptions.Count; i++)
+                                                    {
+                                                        var option = languageOptions[i];
+                                                        <li data-value="@option" class="option @(i == 0 ? "selected" : "")">@option</li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <fieldset class="group-select relative input-npd">
+                                    <div class="search-bar-group relative">
+                                        <label>@monthLabel</label>
+                                        <div class="nice-select" tabindex="0">
+                                            <span class="current">@monthDefaultValue</span>
+                                            <ul class="list">
+                                                @if (monthOptions.Count == 0)
+                                                {
+                                                    <li data-value="@monthDefaultValue" class="option selected">@monthDefaultValue</li>
+                                                }
+                                                else
+                                                {
+                                                    for (var i = 0; i < monthOptions.Count; i++)
+                                                    {
+                                                        var option = monthOptions[i];
+                                                        <li data-value="@option" class="option @(i == 0 ? "selected" : "")">@option</li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                <fieldset class="group-select relative input-npd">
+                                    <div class="search-bar-group relative">
+                                        <label>@stayDurationLabel</label>
+                                        <div class="nice-select" tabindex="0">
+                                            <span class="current">@stayDurationDefaultValue</span>
+                                            <ul class="list">
+                                                @if (stayDurationOptions.Count == 0)
+                                                {
+                                                    <li data-value="@stayDurationDefaultValue" class="option selected">@stayDurationDefaultValue</li>
+                                                }
+                                                else
+                                                {
+                                                    for (var i = 0; i < stayDurationOptions.Count; i++)
+                                                    {
+                                                        var option = stayDurationOptions[i];
+                                                        <li data-value="@option" class="option @(i == 0 ? "selected" : "")">@option</li>
+                                                    }
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </fieldset>
+                                @for (var i = 0; i < facilityOptions.Count; i += 2)
+                                {
+                                    <div class="group-check-box-wrap">
+                                        <div class="checkbox">
+                                            <input id="check@(i + 4)" type="checkbox" name="check" value="check">
+                                            <label for="check@(i + 4)">@facilityOptions[i]</label>
+                                        </div>
+                                        @if (i + 1 < facilityOptions.Count)
+                                        {
+                                            <div class="checkbox">
+                                                <input id="check@(i + 5)" type="checkbox" name="check" value="check">
+                                                <label for="check@(i + 5)">@facilityOptions[i + 1]</label>
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        var form = document.getElementById("search-form-slider");
+        if (!form) {
+            return;
+        }
+
+        var destinationDefaults = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(destinationDefaultCandidates));
+        var typeDefaults = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(typeDefaultCandidates));
+        var durationDefaults = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(durationDefaultCandidates));
+        var minPriceLabel = document.getElementById("slider-range-value1");
+        var maxPriceLabel = document.getElementById("slider-range-value2");
+
+        function normalizeText(value) {
+            return (value || "").trim().toLowerCase();
+        }
+
+        function normalizePrice(value) {
+            return (value || "").replace(/[^0-9.]/g, "");
+        }
+
+        function isDefaultValue(value, defaults) {
+            var normalizedValue = normalizeText(value);
+            if (!normalizedValue) {
+                return true;
+            }
+
+            for (var i = 0; i < defaults.length; i++) {
+                if (normalizedValue === normalizeText(defaults[i])) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        function setOptionalInput(input, value, defaults) {
+            if (!input) {
+                return;
+            }
+
+            if (isDefaultValue(value, defaults)) {
+                input.value = "";
+                input.disabled = true;
+                return;
+            }
+
+            input.value = value.trim();
+            input.disabled = false;
+        }
+
+        var initialMinPrice = normalizePrice(minPriceLabel ? minPriceLabel.textContent : "");
+        var initialMaxPrice = normalizePrice(maxPriceLabel ? maxPriceLabel.textContent : "");
+
+        form.addEventListener("submit", function () {
+            var groups = form.querySelectorAll(".wd-search .search-bar-group");
+            var destinationCurrent = groups[0] ? groups[0].querySelector(".current") : null;
+            var typeCurrent = groups[1] ? groups[1].querySelector(".current") : null;
+            var durationCurrent = groups[2] ? groups[2].querySelector(".current") : null;
+            var guestsInput = groups[3] ? groups[3].querySelector("input") : null;
+
+            var destinationInput = document.getElementById("search-form-destination");
+            var typeInput = document.getElementById("search-form-type");
+            var durationInput = document.getElementById("search-form-duration");
+            var guestsHiddenInput = document.getElementById("search-form-guests");
+            var minPriceInput = document.getElementById("search-form-min-price");
+            var maxPriceInput = document.getElementById("search-form-max-price");
+            var destinationValue = destinationCurrent ? destinationCurrent.textContent : "";
+            var typeValue = typeCurrent ? typeCurrent.textContent : "";
+            var durationValue = durationCurrent ? durationCurrent.textContent : "";
+
+            setOptionalInput(destinationInput, destinationValue, destinationDefaults);
+            setOptionalInput(typeInput, typeValue, typeDefaults);
+            setOptionalInput(durationInput, durationValue, durationDefaults);
+
+            if (guestsHiddenInput) {
+                var guestValue = guestsInput ? guestsInput.value.trim() : "";
+                var parsedGuests = parseInt(guestValue, 10);
+                if (!guestValue || Number.isNaN(parsedGuests) || parsedGuests <= 0) {
+                    guestsHiddenInput.value = "";
+                    guestsHiddenInput.disabled = true;
+                } else {
+                    guestsHiddenInput.value = parsedGuests.toString();
+                    guestsHiddenInput.disabled = false;
+                }
+            }
+
+            if (minPriceInput) {
+                var minPriceValue = normalizePrice(minPriceLabel ? minPriceLabel.textContent : "");
+                if (!minPriceValue || minPriceValue === initialMinPrice || parseFloat(minPriceValue) <= 0) {
+                    minPriceInput.value = "";
+                    minPriceInput.disabled = true;
+                } else {
+                    minPriceInput.value = minPriceValue;
+                    minPriceInput.disabled = false;
+                }
+            }
+
+            if (maxPriceInput) {
+                var maxPriceValue = normalizePrice(maxPriceLabel ? maxPriceLabel.textContent : "");
+                if (!maxPriceValue || maxPriceValue === initialMaxPrice || parseFloat(maxPriceValue) <= 0) {
+                    maxPriceInput.value = "";
+                    maxPriceInput.disabled = true;
+                } else {
+                    maxPriceInput.value = maxPriceValue;
+                    maxPriceInput.disabled = false;
+                }
+            }
+        });
+    })();
+</script>

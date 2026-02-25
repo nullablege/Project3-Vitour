@@ -1,0 +1,39 @@
+@model List<Vitour.Dtos.HeroSliderDtos.ResultHeroSliderDto>
+
+<div class="inner-header mb-40">
+    <h3 class="title">Hero Sliders</h3>
+    <a href="@Url.Action("HeroSliderCreate", "Admin")" class="btn-main"><p class="btn-main-text">Create</p></a>
+</div>
+
+<div class="widget-dash-board">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Subtitle</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Title</td>
+                        <td>@item.Subtitle</td>
+                        <td>@(item.IsStatus ? "Active" : "Passive")</td>
+                        <td class="flex-three">
+                            <a href="@Url.Action("HeroSliderEdit", "Admin", new { id = item.HeroSliderId })" class="btn-main"><p class="btn-main-text">Edit</p></a>
+                            <form asp-action="HeroSliderDelete" asp-controller="Admin" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.HeroSliderId" />
+                                <button type="submit" class="btn-main"><p class="btn-main-text">Delete</p></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

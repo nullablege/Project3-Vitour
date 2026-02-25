@@ -1,0 +1,129 @@
+@model AboutUsViewModel
+
+@{
+    string NormalizeAssetUrl(string value, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return fallback;
+        }
+
+        if (value.StartsWith("~/", StringComparison.Ordinal))
+        {
+            return value[1..];
+        }
+
+        if (value.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"/vitour{value}";
+        }
+
+        return value;
+    }
+
+    var topImages = (Model.TopImageUrls ?? new List<string>()).Take(6).ToList();
+    var subtitle = L["Home.AboutUs.Subtitle"];
+    var title = L["Home.AboutUs.Title"];
+    var description = L["Home.AboutUs.Description"];
+    var clientText = L["Home.AboutUs.ClientText"];
+    var featureTitle1 = L["Home.AboutUs.Feature1Title"];
+    var featureDescription1 = L["Home.AboutUs.Feature1Description"];
+    var featureTitle2 = L["Home.AboutUs.Feature2Title"];
+    var featureDescription2 = L["Home.AboutUs.Feature2Description"];
+    var buttonText = L["Home.AboutUs.ButtonText"];
+    var buttonUrl = string.IsNullOrWhiteSpace(Model.ButtonUrl) ? "#" : Model.ButtonUrl;
+    var profileRoleText = L["Home.AboutUs.ProfileRoleText"];
+    var mapCheckText = L["Home.AboutUs.MapCheckText"];
+
+    var videoImageUrl = NormalizeAssetUrl(Model.VideoImageUrl, "/vitour/assets/images/about-us/image-video.png");
+    var videoMaskImageUrl = NormalizeAssetUrl(Model.VideoMaskImageUrl, "/vitour/assets/images/about-us/vali.png");
+    var videoEnjoyImageUrl = NormalizeAssetUrl(Model.VideoEnjoyImageUrl, "/vitour/assets/images/page/enjoy.png");
+    var videoUrl = string.IsNullOrWhiteSpace(Model.VideoUrl) ? "#" : Model.VideoUrl;
+    var profileImageUrl = NormalizeAssetUrl(Model.ProfileImageUrl, "/vitour/assets/images/avata/10.jpg");
+    var profileNameImageUrl = NormalizeAssetUrl(Model.ProfileNameImageUrl, "/vitour/assets/images/page/name.png");
+}
+
+<section class="about-us pb-150">
+    <div class="tf-container">
+        <div class="row pt-35">
+            <div class="col-lg-12 flex">
+                <div class="image-list flex-three">
+                    @foreach (var imageUrl in topImages)
+                    {
+                        <img src="@NormalizeAssetUrl(imageUrl, "/vitour/assets/images/avata/1.jpg")" alt="Image" class="item">
+                    }
+                    <div class="icon text-white item flex-five">
+                        <i class="icon-uniE914"></i>
+                    </div>
+                </div>
+                <p class="client fadeInUp wow">@clientText</p>
+            </div>
+        </div>
+        <div class="row pt-115">
+            <div class="col-lg-6">
+                <div class="travel-video relative">
+                    <img src="@videoImageUrl" alt="Image" class="image-video">
+                    <div class="video-wrap">
+                        <a href="@videoUrl" class="widget-icon-video widget-videos flex-five z-index3">
+                            <i class="icon-Polygon-4"></i>
+                        </a>
+                    </div>
+                    <img src="@videoMaskImageUrl" alt="Image" class="mask-video tf-anime-rorate">
+                    <img src="@videoEnjoyImageUrl" alt="Image" class="mask-enjoy">
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="inner-content-about">
+                    <span class="sub-title-heading text-main mb-15 fadeInUp wow">@subtitle</span>
+                    <h2 class="title-heading mb-18 fadeInUp wow">@title</h2>
+                    <p class="des-heading fadeInUp wow">@description</p>
+                    <div class="row mt-27 fadeInUp wow">
+                        <div class="col-sm-6">
+                            <div class="icon-box-style3">
+                                <div class="icon flex-three">
+                                    <i class="icon-Group1"></i>
+                                </div>
+                                <h6 class="title mb-10"><a href="#">@featureTitle1</a></h6>
+                                <p class="des">@featureDescription1</p>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="icon-box-style3">
+                                <div class="icon flex-three">
+                                    <i class="icon-adventure-1"></i>
+                                </div>
+                                <h6 class="title mb-10"><a href="#">@featureTitle2</a></h6>
+                                <p class="des">@featureDescription2</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex-three btn-wrap-about mb-30 fadeInUp wow">
+                        <a href="@buttonUrl" class="btn-main">
+                            <p class="btn-main-text">@buttonText</p>
+                            <p class="iconer">
+                                <i class="icon-arrow-right"></i>
+                            </p>
+                        </a>
+                        <div class="profile flex-three">
+                            <div class="image">
+                                <img src="@profileImageUrl" alt="">
+                            </div>
+                            <div class="content">
+                                <img src="@profileNameImageUrl" alt="">
+                                <span class="text-main">@profileRoleText</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="map-check flex-three fadeInUp wow">
+                        <div class="icon">
+                            <i class="icon-Vector4"></i>
+                        </div>
+                        <span class="text-main">@mapCheckText</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

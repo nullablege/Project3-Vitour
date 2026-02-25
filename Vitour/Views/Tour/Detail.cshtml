@@ -1,0 +1,618 @@
+@model TourDetailPageViewModel
+@using System.Globalization
+
+@{
+    ViewData["Title"] = Model.Tour?.Title ?? L["Tour.Detail.PageTitleFallback"].Value;
+
+    string NormalizeAssetUrl(string value, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return fallback;
+        }
+
+        if (value.StartsWith("~/", StringComparison.Ordinal))
+        {
+            return value[1..];
+        }
+
+        if (value.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"/vitour{value}";
+        }
+
+        return value;
+    }
+
+    var tour = Model.Tour;
+    var reviews = tour?.Reviews ?? new List<ReviewViewModel>();
+    var recentTours = Model.RecentTours ?? new List<TourCardViewModel>();
+}
+
+@if (tour == null)
+{
+    <section class="pd-main">
+        <div class="tf-container">
+            <h3>@L["Tour.Detail.NotFound"]</h3>
+        </div>
+    </section>
+}
+else
+{
+    var coverImageUrl = NormalizeAssetUrl(tour.CoverImageUrl, "/vitour/assets/images/page/breakcrumb2.jpg");
+    var galleryImages = tour.ImageUrls ?? new List<string>();
+    var tourPlans = (tour.TourPlan ?? new List<TourPlanDayViewModel>())
+        .OrderBy(x => x.DayNumber)
+        .ToList();
+    var reviewAverage = reviews.Count > 0 ? reviews.Average(x => x.Score) : 0;
+    var roundedAverage = reviews.Count > 0 ? (int)Math.Round(reviewAverage, MidpointRounding.AwayFromZero) : 0;
+    var initialScore = Math.Clamp(Model.ReviewForm?.Score ?? 1, 1, 5);
+    var reservationForm = Model.ReservationForm ?? new CreateReservationInputViewModel
+    {
+        TourId = tour.TourId,
+        ReservationDate = DateTime.Today,
+        ReservationTime = "14:00",
+        AdultCount = 1
+    };
+    var mapAddress = $"{tour.LocationAddress}, {tour.LocationCity}, {tour.LocationCountry}";
+    var latitudeText = tour.Latitude.ToString(CultureInfo.InvariantCulture);
+    var longitudeText = tour.Longitude.ToString(CultureInfo.InvariantCulture);
+
+    <section class="tour-hero-section">
+        <div class="tf-container full">
+            <div class="row">
+                <div class="col-md-12 tour-hero-media">
+                    <img class="tour-hero-image" src="@coverImageUrl" alt="image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tour-single">
+        <div class="tf-container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <ul class="nav justify-content-between tab-tour-single" id="pills-tab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="pills-information-tab" data-bs-toggle="pill" data-bs-target="#pills-information" type="button" role="tab" aria-controls="pills-information" aria-selected="true"><i class="icon-Vector-51"></i> @L["Tour.Detail.TabInformation"]</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pills-tour-planing-tab" data-bs-toggle="pill" data-bs-target="#pills-tour-planing" type="button" role="tab" aria-controls="pills-tour-planing" aria-selected="false"><i class="icon-destination-2-1"></i> @L["Tour.Detail.TabTourPlaning"]</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pills-location-share-tab" data-bs-toggle="pill" data-bs-target="#pills-location-share" type="button" role="tab" aria-controls="pills-location-share" aria-selected="false"><i class="icon-map-1"></i> @L["Tour.Detail.TabLocationShare"]</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pills-reviews-tab" data-bs-toggle="pill" data-bs-target="#pills-reviews" type="button" role="tab" aria-controls="pills-reviews" aria-selected="false"><i class="icon-favourite-1"></i> @L["Tour.Detail.TabReviews"]</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="pills-gallery-tab" data-bs-toggle="pill" data-bs-target="#pills-gallery" type="button" role="tab" aria-controls="pills-gallery" aria-selected="false"><i class="icon-Group-1000002909"></i> @L["Tour.Detail.TabShotGallery"]</button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row pd-main">
+                <div class="col-lg-8">
+                    <div class="tab-content" id="pills-tabContent">
+                        <div class="tab-pane fade show active" id="pills-information" role="tabpanel" aria-labelledby="pills-information-tab" tabindex="0">
+                            <div class="information-content-tour">
+                                <h2 class="title mb-24">@tour.Title</h2>
+                                <p class="des mb-40">@tour.Description</p>
+
+                                @if (galleryImages.Count > 0)
+                                {
+                                    <div class="row mb-40">
+                                        @foreach (var image in galleryImages.Take(3))
+                                        {
+                                            <div class="col-md-4">
+                                                <img src="@NormalizeAssetUrl(image, coverImageUrl)" alt="">
+                                            </div>
+                                        }
+                                    </div>
+                                }
+
+                                <div class="description-wrap mb-40">
+                                    <span class="description">@L["Tour.Detail.AdvanceFacilities"]</span>
+                                    <p class="des">@tour.AdvanceFacilitiesDescription</p>
+                                </div>
+
+                                @if ((tour.WhatToExpect?.Count ?? 0) > 0)
+                                {
+                                    <div class="description-wrap mb-40">
+                                        <span class="description">@L["Tour.Detail.WhatToExpect"]</span>
+                                        <ul class="listing-des">
+                                            @foreach (var expect in tour.WhatToExpect ?? new List<string>())
+                                            {
+                                                <li><p>@expect</p></li>
+                                            }
+                                        </ul>
+                                    </div>
+                                }
+
+                                <div class="expect-wrap mb-70">
+                                    <h4 class="title mb-18">@L["Tour.Detail.DepartureReturn"]</h4>
+                                    <div class="expect flex-three">
+                                        <span>@L["Tour.Detail.DepartureLocation"]</span>
+                                        <p>@tour.DepartureLocation</p>
+                                    </div>
+                                    <div class="expect flex-three">
+                                        <span>@L["Tour.Detail.DepartureTime"]</span>
+                                        <p>@tour.DepartureTime</p>
+                                    </div>
+                                    <div class="expect flex-three">
+                                        <span>@L["Tour.Detail.ReturnTime"]</span>
+                                        <p>@tour.ReturnTime</p>
+                                    </div>
+                                </div>
+
+                                <div class="expect-wrap mb-70">
+                                    <h4 class="title mb-40">@L["Tour.Detail.IncludedExclude"]</h4>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <ul class="listing-clude">
+                                                @foreach (var included in tour.Included ?? new List<string>())
+                                                {
+                                                    <li class="flex-three">
+                                                        <i class="icon-Vector-7"></i>
+                                                        <p>@included</p>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <ul class="listing-clude">
+                                                @foreach (var excluded in tour.Excluded ?? new List<string>())
+                                                {
+                                                    <li class="flex-three">
+                                                        <i class="icon-Vector-7"></i>
+                                                        <p>@excluded</p>
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="expect-wrap">
+                                    <h4 class="title mb-40">@L["Tour.Detail.TourAmenities"]</h4>
+                                    <div class="row">
+                                        @foreach (var amenity in tour.Amenities ?? new List<string>())
+                                        {
+                                            <div class="col-md-4">
+                                                <ul class="listing-icon">
+                                                    <li class="flex-three">
+                                                        <i class="icon-10"></i>
+                                                        <p>@amenity</p>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        }
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="pills-tour-planing" role="tabpanel" aria-labelledby="pills-tour-planing-tab" tabindex="0">
+                            <div class="planing-content-tour">
+                                <h3 class="title-plan">@L["Tour.Detail.TourPlanTitle"]</h3>
+                                @if (tourPlans.Count == 0)
+                                {
+                                    <p class="des">@L["Tour.Detail.TourPlanEmpty"]</p>
+                                }
+                                else
+                                {
+                                    @foreach (var plan in tourPlans)
+                                    {
+                                        <div class="tour-planing-section flex">
+                                            <div class="number-box flex-five">@plan.DayNumber.ToString("00")</div>
+                                            <div class="content-box">
+                                                <h5 class="title">@L["Tour.Detail.DayTitle", plan.DayNumber, plan.Title]</h5>
+                                                <p class="des @(plan.Highlights?.Count > 0 ? "mb-10" : string.Empty)">@plan.Description</p>
+                                                @if ((plan.Highlights?.Count ?? 0) > 0)
+                                                {
+                                                    <ul class="listing-des">
+                                                        @foreach (var highlight in plan.Highlights ?? new List<string>())
+                                                        {
+                                                            <li><p>@highlight</p></li>
+                                                        }
+                                                    </ul>
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="pills-location-share" role="tabpanel" aria-labelledby="pills-location-share-tab" tabindex="0">
+                            <div class="localtion-content-tour">
+                                <div class="map2 relative mb-32">
+                                    <iframe id="map2" width="100%" height="473" style="border:0;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=@latitudeText,@longitudeText&amp;z=13&amp;output=embed"></iframe>
+                                </div>
+                                <div class="flex-three map-list mb-50">
+                                    <i class="icon-18"></i>
+                                    <p>@mapAddress</p>
+                                </div>
+                                <h3 class="title-location">@L["Tour.Detail.Description"]</h3>
+                                <p class="des mb-22">@tour.Description</p>
+                                @if ((tour.WhatToExpect?.Count ?? 0) > 0)
+                                {
+                                    <ul class="listing-des">
+                                        @foreach (var expect in tour.WhatToExpect ?? new List<string>())
+                                        {
+                                            <li><p>@expect</p></li>
+                                        }
+                                    </ul>
+                                }
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="pills-reviews" role="tabpanel" aria-labelledby="pills-reviews-tab" tabindex="0">
+                            <div class="review-content-tour">
+                                <div class="client-review mb-80">
+                                    <div class="flex-two mb-50 inner-header">
+                                        <h4 class="title-review">@L["Tour.Detail.ClientReviews"]</h4>
+                                        <div class="client-review flex">
+                                            <span>@L["Tour.Detail.ReviewsCount", reviews.Count]</span>
+                                            <div class="start">
+                                                @for (var i = 1; i <= 5; i++)
+                                                {
+                                                    <i class="icon-Star @(i > roundedAverage ? "star-muted" : string.Empty)"></i>
+                                                }
+                                            </div>
+                                            <span>@L["Tour.Detail.ReviewAverageOutOf", reviewAverage.ToString("0.0", CultureInfo.CurrentCulture)]</span>
+                                        </div>
+                                    </div>
+                                    <div class="client-review-list">
+                                        @if (reviews.Count == 0)
+                                        {
+                                            <p class="des">@L["Tour.Detail.NoReviewYet"]</p>
+                                        }
+                                        else
+                                        {
+                                            @foreach (var review in reviews)
+                                            {
+                                                <div class="client-review-item flex">
+                                                    <div class="avata">
+                                                        <img src="/vitour/assets/images/avata/avt-review.jpg" alt="@review.NameSurname">
+                                                    </div>
+                                                    <div class="content">
+                                                        <span class="name">@review.NameSurname</span>
+                                                        <p class="des">@review.Detail</p>
+                                                        <div class="start">
+                                                            @for (var i = 1; i <= 5; i++)
+                                                            {
+                                                                <i class="icon-Star @(i > review.Score ? "star-muted" : string.Empty)"></i>
+                                                            }
+                                                            <span>@review.Score.ToString("0.0", CultureInfo.InvariantCulture)</span>
+                                                        </div>
+                                                        <span class="date">@review.ReviewDate.ToString("dd MMM yyyy", CultureInfo.CurrentCulture)</span>
+                                                    </div>
+                                                </div>
+                                            }
+                                        }
+                                    </div>
+                                </div>
+
+                                <div class="form-review bg-1">
+                                    <h4 class="title-review mb-60">@L["Tour.Detail.WriteYourReview"]</h4>
+                                    @if (TempData["ReviewMessage"] != null)
+                                    {
+                                        <p class="mb-20 text-main">@TempData["ReviewMessage"]</p>
+                                    }
+                                    <form asp-action="AddReview" asp-controller="Tour" method="post" id="comment">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="TourId" value="@tour.TourId" />
+                                        <div class="group-gap">
+                                            <input type="text" name="NameSurname" value="@Model.ReviewForm?.NameSurname" class="input-cmt" placeholder="@L["Tour.Detail.PlaceholderName"]" required>
+                                            <div class="score-input">
+                                                <span class="score-label">@L["Tour.Detail.ScoreLabel"]</span>
+                                                <div class="review-score-picker" data-score-picker>
+                                                    @for (var i = 1; i <= 5; i++)
+                                                    {
+                                                        <button type="button" class="rating-star @(i <= initialScore ? "active" : string.Empty)" data-value="@i" aria-label="@L["Tour.Detail.StarAriaLabel", i]" aria-pressed="@(i == initialScore ? "true" : "false")">
+                                                            <i class="icon-Star"></i>
+                                                        </button>
+                                                    }
+                                                </div>
+                                                <input id="review-score" type="hidden" name="Score" value="@initialScore">
+                                                <span class="rating-value" id="rating-value">@initialScore/5</span>
+                                            </div>
+                                        </div>
+                                        <textarea name="Detail" cols="30" class="input-cmt" rows="8" placeholder="@L["Tour.Detail.PlaceholderReview"]" required>@Model.ReviewForm?.Detail</textarea>
+                                        <input type="submit" value="@L["Tour.Detail.SendReview"]">
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="pills-gallery" role="tabpanel" aria-labelledby="pills-gallery-tab" tabindex="0">
+                            @if (galleryImages.Count == 0)
+                            {
+                                <p>@L["Tour.Detail.GalleryEmpty"]</p>
+                            }
+                            else
+                            {
+                                <div class="gallery-content-tour">
+                                    @for (var i = 0; i < Math.Min(6, galleryImages.Count); i++)
+                                    {
+                                        <div class="image-gallery@(i + 1) image">
+                                            <img src="@NormalizeAssetUrl(galleryImages[i], coverImageUrl)" alt="">
+                                        </div>
+                                    }
+                                </div>
+                                @if (galleryImages.Count > 6)
+                                {
+                                    <div class="row">
+                                        @foreach (var image in galleryImages.Skip(6))
+                                        {
+                                            <div class="col-md-4">
+                                                <img src="@NormalizeAssetUrl(image, coverImageUrl)" alt="">
+                                            </div>
+                                        }
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="side-bar-right">
+                        <div class="sidebar-widget">
+                            <h6 class="block-heading">@L["Tour.Detail.BookThisTour"]</h6>
+
+                            @if (TempData["ReservationMessage"] != null)
+                            {
+                                <p class="mb-20 text-main">@TempData["ReservationMessage"]</p>
+                            }
+
+                            <form asp-action="Reserve" asp-controller="Tour" method="post" id="form-book-tour">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="TourId" value="@tour.TourId" />
+
+                                <div class="input-wrap mb-20">
+                                    <input type="text" name="NameSurname" value="@reservationForm.NameSurname" placeholder="@L["Tour.Detail.PlaceholderNameSurname"]" required>
+                                </div>
+                                <div class="input-wrap mb-20">
+                                    <input type="email" name="Email" value="@reservationForm.Email" placeholder="@L["Tour.Detail.PlaceholderEmail"]" required>
+                                </div>
+                                <div class="input-wrap mb-20">
+                                    <input type="tel" name="PhoneNumber" value="@reservationForm.PhoneNumber" placeholder="@L["Tour.Detail.PlaceholderPhone"]">
+                                </div>
+                                <div class="input-wrap mb-20">
+                                    <input type="date" name="ReservationDate" value="@reservationForm.ReservationDate.ToString("yyyy-MM-dd")">
+                                </div>
+                                <div class="input-wrap mb-20">
+                                    <input type="time" name="ReservationTime" value="@reservationForm.ReservationTime">
+                                </div>
+                                <div class="flex-two mb-15">
+                                    <span class="label">@L["Tour.Detail.Child"]</span>
+                                    <input type="number" name="ChildCount" min="0" value="@Math.Max(0, reservationForm.ChildCount)">
+                                </div>
+                                <div class="flex-two mb-15">
+                                    <span class="label">@L["Tour.Detail.Youth"]</span>
+                                    <input type="number" name="YouthCount" min="0" value="@Math.Max(0, reservationForm.YouthCount)">
+                                </div>
+                                <div class="flex-two mb-25">
+                                    <span class="label">@L["Tour.Detail.Adult"]</span>
+                                    <input type="number" name="AdultCount" min="1" value="@(Math.Max(1, reservationForm.AdultCount))">
+                                </div>
+                                <button type="submit" class="btn-main">
+                                    <span class="btn-main-text">@L["Tour.Detail.ReserveNow"]</span>
+                                    <span class="iconer"><i class="icon-arrow-right"></i></span>
+                                </button>
+                            </form>
+                        </div>
+                        @if (recentTours.Count > 0)
+                        {
+                            <div class="sidebar-widget">
+                                <h6 class="block-heading">@L["Tour.Detail.RecentTours"]</h6>
+                                <div class="recent-post-list">
+                                    @foreach (var recentTour in recentTours)
+                                    {
+                                        var detailUrl = Url.Action("Detail", "Tour", new { id = recentTour.TourId });
+                                        var recentScore = Math.Clamp((int)Math.Round(recentTour.StarCount, MidpointRounding.AwayFromZero), 0, 5);
+                                        <div class="list-recent flex-three">
+                                            <a href="@detailUrl" class="recent-image">
+                                                <img src="@NormalizeAssetUrl(recentTour.CoverImageUrl, "/vitour/assets/images/tour/rencent-tour-details.jpg")" alt="@recentTour.Title">
+                                            </a>
+                                            <div class="recent-info">
+                                                <div class="start">
+                                                    @for (var i = 1; i <= 5; i++)
+                                                    {
+                                                        <i class="icon-Star @(i > recentScore ? "star-muted" : string.Empty)"></i>
+                                                    }
+                                                </div>
+                                                <h4 class="title">
+                                                    <a href="@detailUrl">@recentTour.Title</a>
+                                                </h4>
+                                                <p>@L["Tour.Detail.From"] <span class="text-main">$@recentTour.Price.ToString("0.##", CultureInfo.InvariantCulture)</span></p>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+}
+
+<style>
+    .tour-hero-section {
+        margin-bottom: 40px;
+    }
+
+    .tour-hero-media {
+        border-radius: 16px;
+        overflow: hidden;
+    }
+
+    .tour-hero-image {
+        width: 100%;
+        height: clamp(260px, 40vw, 560px);
+        max-height: 70vh;
+        display: block;
+        object-fit: cover;
+        object-position: center;
+    }
+
+    @@media (max-width: 767.98px) {
+        .tour-hero-image {
+            height: 240px;
+            max-height: 52vh;
+        }
+    }
+
+    .tour-single .review-content-tour .client-review .client-review-list .client-review-item .content .start .star-muted {
+        color: #d0d6db;
+    }
+
+    .tour-single .review-content-tour .score-input {
+        background-color: #ffffff;
+        border: 1px solid #edeeee;
+        border-radius: 8px;
+        padding: 12px 16px;
+    }
+
+    .tour-single .review-content-tour .score-input .score-label {
+        display: block;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 20px;
+        color: #081e2a;
+        margin-bottom: 8px;
+    }
+
+    .tour-single .review-content-tour .score-input .review-score-picker {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .tour-single .review-content-tour .score-input .rating-star {
+        border: 0;
+        background: transparent;
+        padding: 0;
+        line-height: 1;
+        color: #d0d6db;
+        transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .tour-single .review-content-tour .score-input .rating-star i {
+        font-size: 20px;
+    }
+
+    .tour-single .review-content-tour .score-input .rating-star.active,
+    .tour-single .review-content-tour .score-input .rating-star.hover {
+        color: #ff970d;
+        transform: translateY(-2px) scale(1.08);
+    }
+
+    .tour-single .review-content-tour .score-input .rating-star.hover i {
+        animation: review-star-pop 0.25s ease;
+    }
+
+    .tour-single .review-content-tour .score-input .rating-value {
+        display: inline-block;
+        margin-top: 10px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #4f545a;
+    }
+
+    @@keyframes review-star-pop {
+        0% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.22);
+        }
+
+        100% {
+            transform: scale(1);
+        }
+    }
+</style>
+
+@section Scripts {
+    <script>
+        (function () {
+            var scoreInput = document.getElementById("review-score");
+            var scoreText = document.getElementById("rating-value");
+            var picker = document.querySelector("[data-score-picker]");
+
+            if (!scoreInput || !picker) {
+                return;
+            }
+
+            var stars = Array.prototype.slice.call(picker.querySelectorAll(".rating-star"));
+            var selected = parseInt(scoreInput.value, 10);
+
+            if (Number.isNaN(selected) || selected < 1 || selected > 5) {
+                selected = 1;
+            }
+
+            function paint(hover) {
+                var preview = hover > 0 ? hover : selected;
+
+                for (var i = 0; i < stars.length; i++) {
+                    var star = stars[i];
+                    var value = parseInt(star.getAttribute("data-value"), 10);
+                    star.classList.toggle("active", value <= selected);
+                    star.classList.toggle("hover", hover > 0 && value <= hover);
+                    star.setAttribute("aria-pressed", value === selected ? "true" : "false");
+                }
+
+                if (scoreText) {
+                    scoreText.textContent = preview + "/5";
+                }
+            }
+
+            for (var j = 0; j < stars.length; j++) {
+                (function (starButton) {
+                    var value = parseInt(starButton.getAttribute("data-value"), 10);
+
+                    starButton.addEventListener("mouseenter", function () {
+                        paint(value);
+                    });
+
+                    starButton.addEventListener("mouseleave", function () {
+                        paint(0);
+                    });
+
+                    starButton.addEventListener("click", function () {
+                        selected = value;
+                        scoreInput.value = value.toString();
+                        paint(0);
+                    });
+
+                    starButton.addEventListener("keydown", function (event) {
+                        if (event.key === "ArrowRight" || event.key === "ArrowUp") {
+                            event.preventDefault();
+                            selected = Math.min(5, selected + 1);
+                            scoreInput.value = selected.toString();
+                            paint(0);
+                            stars[selected - 1].focus();
+                        }
+
+                        if (event.key === "ArrowLeft" || event.key === "ArrowDown") {
+                            event.preventDefault();
+                            selected = Math.max(1, selected - 1);
+                            scoreInput.value = selected.toString();
+                            paint(0);
+                            stars[selected - 1].focus();
+                        }
+                    });
+                })(stars[j]);
+            }
+
+            paint(0);
+        })();
+    </script>
+}

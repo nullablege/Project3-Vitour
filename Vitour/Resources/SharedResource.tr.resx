@@ -1,0 +1,717 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>1.3</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.3500.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Layout.Title">
+    <value>Vitour - Gezi ve Tur Rezervasyonu</value>
+  </data>
+  <data name="Home.PageTitle">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Common.Close">
+    <value>Kapat</value>
+  </data>
+  <data name="Home.AboutUs.Subtitle">
+    <value>Dunyayi kesfedin</value>
+  </data>
+  <data name="Home.AboutUs.Title">
+    <value>Macera ve seyahat icin harika firsat</value>
+  </data>
+  <data name="Home.AboutUs.Description">
+    <value>Print 128 web sitemize hos geldiniz! Genis bir baski hizmeti yelpazesi sunan profesyonel ve guvenilir bir sirketiz.</value>
+  </data>
+  <data name="Home.AboutUs.ClientText">
+    <value>Son 24 saatte Tomorrow Land etkinligi icin 2.500 kisi rezervasyon yapti</value>
+  </data>
+  <data name="Home.AboutUs.Feature1Title">
+    <value>Guvenilir gezi rehberi</value>
+  </data>
+  <data name="Home.AboutUs.Feature1Description">
+    <value>Print 128 web sitemize hos geldiniz! Genis bir hizmet yelpazesi sunuyoruz.</value>
+  </data>
+  <data name="Home.AboutUs.Feature2Title">
+    <value>Kisisellestirilmis geziler</value>
+  </data>
+  <data name="Home.AboutUs.Feature2Description">
+    <value>Print 128 web sitemize hos geldiniz! Genis bir hizmet yelpazesi sunuyoruz.</value>
+  </data>
+  <data name="Home.AboutUs.ButtonText">
+    <value>Hakkimizda daha fazla</value>
+  </data>
+  <data name="Home.AboutUs.ProfileRoleText">
+    <value>CEO ve Kurucu</value>
+  </data>
+  <data name="Home.AboutUs.MapCheckText">
+    <value>Dunya genelindeki guzel yerleri kesfedin.</value>
+  </data>
+  <data name="Home.TourPackages.Subtitle">
+    <value>Dunyayi kesfedin</value>
+  </data>
+  <data name="Home.TourPackages.Title">
+    <value>Dunya icin harika one cikan tur paketi</value>
+  </data>
+  <data name="Home.TourPackages.ViewAllButtonText">
+    <value>Tum turlari gor</value>
+  </data>
+  <data name="Home.TourPackages.EmptySection">
+    <value>Tur paketi bulunamadi.</value>
+  </data>
+  <data name="Home.TourPackages.EmptyTab">
+    <value>Bu sekmede tur bulunamadi.</value>
+  </data>
+  <data name="Home.TourPackages.Featured">
+    <value>One cikan</value>
+  </data>
+  <data name="Home.TourPackages.DefaultBadge">
+    <value>Cok satan</value>
+  </data>
+  <data name="Home.TourPackages.ReviewCount">
+    <value>({0} Degerlendirme)</value>
+  </data>
+  <data name="Home.TourPackages.DaysCount">
+    <value>{0} gun</value>
+  </data>
+  <data name="Home.TourPackages.PersonCount">
+    <value>{0} Kisi</value>
+  </data>
+  <data name="Home.TourPackages.From">
+    <value>Baslangic</value>
+  </data>
+  <data name="Home.Activities.ClipTitle">
+    <value>Aktiviteler</value>
+  </data>
+  <data name="Home.Activities.Empty">
+    <value>Aktivite bulunamadi.</value>
+  </data>
+  <data name="Home.Activities.GetStarted">
+    <value>Hemen basla</value>
+  </data>
+  <data name="Home.Activities.Outdoor.Label">
+    <value>Acik Hava</value>
+  </data>
+  <data name="Home.Activities.Outdoor.Title">
+    <value>Dag Yuruyusu</value>
+  </data>
+  <data name="Home.Activities.Outdoor.Section1">
+    <value>Deneyimli rehberlerle dunyanin en etkileyici dag rotalarinda unutulmaz parkurlarda yuruyun.</value>
+  </data>
+  <data name="Home.Activities.Outdoor.Section2">
+    <value>Hafif doga yuruyuslerinden zorlu zirve denemelerine kadar her seviye icin uygundur.</value>
+  </data>
+  <data name="Home.Activities.WaterSports.Label">
+    <value>Su Sporlari</value>
+  </data>
+  <data name="Home.Activities.WaterSports.Title">
+    <value>Tup Dalisi</value>
+  </data>
+  <data name="Home.Activities.WaterSports.Section1">
+    <value>Uzman egitmenlerle berrak sularda dalis yapin ve renkli deniz yasamini kesfedin.</value>
+  </data>
+  <data name="Home.Activities.WaterSports.Section2">
+    <value>Baslangic ve ileri seviye katilimcilar icin guvenli ve heyecanli deneyimler sunulur.</value>
+  </data>
+  <data name="Home.Activities.Aerial.Label">
+    <value>Hava</value>
+  </data>
+  <data name="Home.Activities.Aerial.Title">
+    <value>Gok Macerasi</value>
+  </data>
+  <data name="Home.Activities.Aerial.Section1">
+    <value>Panoramik manzaralarla unutulmaz hava aktiviteleri deneyimi yasayin.</value>
+  </data>
+  <data name="Home.Activities.Aerial.Section2">
+    <value>Profesyonel ekipler ve modern ekipmanlarla guvenli ve keyifli bir deneyim elde edin.</value>
+  </data>
+  <data name="Home.Activities.Cultural.Label">
+    <value>Kulturel</value>
+  </data>
+  <data name="Home.Activities.Cultural.Title">
+    <value>Kultur Kesfi</value>
+  </data>
+  <data name="Home.Activities.Cultural.Section1">
+    <value>Yerel gelenekleri, mutfagi ve gundelik hayati ozenle hazirlanan programlarla deneyimleyin.</value>
+  </data>
+  <data name="Home.Activities.Cultural.Section2">
+    <value>Standart rotalarin otesindeki ozgun hikayeleri ve mekanlari kesfedin.</value>
+  </data>
+  <data name="Home.Activities.Adventure.Label">
+    <value>Macera</value>
+  </data>
+  <data name="Home.Activities.Adventure.Title">
+    <value>Col Safarisi</value>
+  </data>
+  <data name="Home.Activities.Adventure.Section1">
+    <value>Deneyimli rehberlerle adrenalin dolu parkurlarda heyecan verici maceralara katilin.</value>
+  </data>
+  <data name="Home.Activities.Adventure.Section2">
+    <value>Aksiyon, hiz ve unutulmaz anlar arayan gezginler icin idealdir.</value>
+  </data>
+  <data name="Home.Activities.Nature.Label">
+    <value>Doga</value>
+  </data>
+  <data name="Home.Activities.Nature.Title">
+    <value>Yaban Hayati Kesfi</value>
+  </data>
+  <data name="Home.Activities.Nature.Section1">
+    <value>Dogal yasam alanlarini kesfedin ve essiz yaban hayatiyla bulusun.</value>
+  </data>
+  <data name="Home.Activities.Nature.Section2">
+    <value>Cevreye duyarli planlarla huzurlu doga kacamaklarinin tadini cikar.</value>
+  </data>
+  <data name="Home.OfferPackages.Subtitle">
+    <value>Dunyayi kesfedin</value>
+  </data>
+  <data name="Home.OfferPackages.Title">
+    <value>Dunya icin harika one cikan tur paketi</value>
+  </data>
+  <data name="Home.OfferPackages.Description">
+    <value>Print 128 web sitemize hos geldiniz! Genis bir hizmet yelpazesi sunan profesyonel bir sirketiz.</value>
+  </data>
+  <data name="Home.OfferPackages.PercentOff">
+    <value>% indirim</value>
+  </data>
+  <data name="Home.OfferPackages.DiscoverPrefix">
+    <value>Harika</value>
+  </data>
+  <data name="Home.OfferPackages.DiscoverHighlight">
+    <value>indirim</value>
+  </data>
+  <data name="Home.OfferPackages.DiscoverSuffix">
+    <value>firsatlarini dunya genelinde kesfedin</value>
+  </data>
+  <data name="Home.OfferPackages.HurryUp">
+    <value>Acele et!</value>
+  </data>
+  <data name="Home.OfferPackages.OfferEndsIn">
+    <value>Teklifin bitmesine:</value>
+  </data>
+  <data name="Home.OfferPackages.CtaButtonText">
+    <value>Daha fazlasini kesfet</value>
+  </data>
+  <data name="Home.OfferPackages.EmptyTours">
+    <value>Bu teklif paketi icin henuz tur secilmedi.</value>
+  </data>
+  <data name="Home.OfferPackages.Featured">
+    <value>One cikan</value>
+  </data>
+  <data name="Home.OfferPackages.DefaultBadge">
+    <value>Cok satan</value>
+  </data>
+  <data name="Home.OfferPackages.ReviewCount">
+    <value>({0} Degerlendirme)</value>
+  </data>
+  <data name="Home.OfferPackages.DaysCount">
+    <value>{0} gun</value>
+  </data>
+  <data name="Home.OfferPackages.PersonCount">
+    <value>{0} Kisi</value>
+  </data>
+  <data name="Home.OfferPackages.From">
+    <value>Baslangic</value>
+  </data>
+  <data name="Home.CounterStats.CtaTitle">
+    <value>Maceraya hazir olun ve doganin tadini cikarın</value>
+  </data>
+  <data name="Home.CounterStats.CtaDescription">
+    <value>Lorem ipsum dolor sit amet, consectetur notted adipisicin</value>
+  </data>
+  <data name="Home.CounterStats.CtaButtonText">
+    <value>Haydi baslayalim</value>
+  </data>
+  <data name="Home.CounterStats.HappyTravellerLine1">
+    <value>Mutlu</value>
+  </data>
+  <data name="Home.CounterStats.HappyTravellerLine2">
+    <value>Gezgin</value>
+  </data>
+  <data name="Home.CounterStats.TotalPositiveReviewsLine1">
+    <value>Toplam Olumlu</value>
+  </data>
+  <data name="Home.CounterStats.TotalPositiveReviewsLine2">
+    <value>Yorum</value>
+  </data>
+  <data name="Home.CounterStats.TourCompletedLine1">
+    <value>Tamamlanan</value>
+  </data>
+  <data name="Home.CounterStats.TourCompletedLine2">
+    <value>Tur</value>
+  </data>
+  <data name="Home.CounterStats.AwardsWinningLine1">
+    <value>Kazanilan</value>
+  </data>
+  <data name="Home.CounterStats.AwardsWinningLine2">
+    <value>Odul</value>
+  </data>
+  <data name="Home.Destinations.Subtitle">
+    <value>Dunyayi kesfedin</value>
+  </data>
+  <data name="Home.Destinations.Title">
+    <value>En iyi turistik destinasyonlari sunuyoruz</value>
+  </data>
+  <data name="Home.Destinations.Empty">
+    <value>Destinasyon bulunamadi.</value>
+  </data>
+  <data name="Home.Destinations.TourCountLabel">
+    <value>{0} tur</value>
+  </data>
+  <data name="Home.Destinations.ViewAllTours">
+    <value>Tum turlari gor</value>
+  </data>
+  <data name="Home.BrandLogo.LineText">
+    <value>Asagidaki markalarda adimiz gecti</value>
+  </data>
+  <data name="Home.Adventure.Subtitle">
+    <value>Dunyayi kesfedin</value>
+  </data>
+  <data name="Home.Adventure.Title">
+    <value>Herkes icin macera</value>
+  </data>
+  <data name="Home.Adventure.Tab.GlacierTrekking">
+    <value>Buzul Trekkingi</value>
+  </data>
+  <data name="Home.Adventure.Tab.BungeeJumping">
+    <value>Bungee Jumping</value>
+  </data>
+  <data name="Home.Adventure.Tab.WildlifeSafari">
+    <value>Yaban Hayati Safarisi</value>
+  </data>
+  <data name="Home.Adventure.Tab.NorthernLights">
+    <value>Kuzey Isiklari</value>
+  </data>
+  <data name="Home.Adventure.ComingSoon">
+    <value>Yakinda</value>
+  </data>
+  <data name="Home.Adventure.TourCountLabel">
+    <value>({0} Tur)</value>
+  </data>
+  <data name="Home.BannerContact.Subtitle">
+    <value>Dunyayi kesfedin</value>
+  </data>
+  <data name="Home.BannerContact.Title">
+    <value>Gercek macera ile seyahate hazir olun ve doganin tadini cikarın</value>
+  </data>
+  <data name="Home.BannerContact.ContactUsAt">
+    <value>Bize ulasin:</value>
+  </data>
+  <data name="Home.BannerBlog.Subtitle">
+    <value>Dunyayi kesfedin</value>
+  </data>
+  <data name="Home.BannerBlog.TitleLine1">
+    <value>En yeni haberler ve yazilar</value>
+  </data>
+  <data name="Home.BannerBlog.TitleFrom">
+    <value>den</value>
+  </data>
+  <data name="Home.BannerBlog.TitleLine2">
+    <value>blog</value>
+  </data>
+  <data name="Home.BannerBlog.Empty">
+    <value>Blog yazisi bulunamadi.</value>
+  </data>
+  <data name="Home.BannerBlog.CommentsLabel">
+    <value>Yorumlar ({0})</value>
+  </data>
+  <data name="Home.BannerBlog.ReadMore">
+    <value>Devamini oku</value>
+  </data>
+  <data name="Home.Footer.Description">
+    <value>Tek platformda guvenilir turlari, destinasyonlari ve seyahat hikayelerini kesfedin.</value>
+  </data>
+  <data name="Home.Footer.QuickLinks">
+    <value>Hizli Linkler</value>
+  </data>
+  <data name="Home.Footer.LinkHome">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Home.Footer.LinkTours">
+    <value>Turlar</value>
+  </data>
+  <data name="Home.Footer.LinkBlogs">
+    <value>Bloglar</value>
+  </data>
+  <data name="Home.Footer.LinkAdminPanel">
+    <value>Yonetim Paneli</value>
+  </data>
+  <data name="Home.Footer.Gallery">
+    <value>Galeri</value>
+  </data>
+  <data name="Home.Footer.Social">
+    <value>Sosyal</value>
+  </data>
+  <data name="Home.Footer.CopyrightPrefix">
+    <value>Telif Hakki © {0} -</value>
+  </data>
+  <data name="Home.Footer.AllRightsReserved">
+    <value>Tum haklari saklidir</value>
+  </data>
+  <data name="Home.Header.CultureTurkish">
+    <value>Turkce</value>
+  </data>
+  <data name="Home.Header.CultureEnglish">
+    <value>Ingilizce</value>
+  </data>
+  <data name="Home.Header.BookingNow">
+    <value>Hemen rezervasyon</value>
+  </data>
+  <data name="Home.Header.FollowUs">
+    <value>Bizi takip edin :</value>
+  </data>
+  <data name="Home.Header.MenuHome">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Home.Header.MenuTours">
+    <value>Turlar</value>
+  </data>
+  <data name="Home.Header.MenuBlog">
+    <value>Blog</value>
+  </data>
+  <data name="Home.Header.MenuAdmin">
+    <value>Yonetim</value>
+  </data>
+  <data name="Home.Header.SearchPlaceholder">
+    <value>Destinasyon ara...</value>
+  </data>
+  <data name="Home.Offcanvas.Description">
+    <value>Tek platformda guvenilir turlari, destinasyonlari ve seyahat hikayelerini kesfedin.</value>
+  </data>
+  <data name="SearchForm.DestinationDefault">
+    <value>Destinasyon</value>
+  </data>
+  <data name="SearchForm.TypeDefault">
+    <value>Rezervasyon Turu</value>
+  </data>
+  <data name="SearchForm.DurationDefault">
+    <value>2-4 gun turu</value>
+  </data>
+  <data name="SearchForm.LanguageDefault">
+    <value>Dil</value>
+  </data>
+  <data name="SearchForm.MonthDefault">
+    <value>Ay</value>
+  </data>
+  <data name="SearchForm.StayDurationDefault">
+    <value>Sure</value>
+  </data>
+  <data name="SearchForm.SearchButton">
+    <value>Ara</value>
+  </data>
+  <data name="SearchForm.DestinationLabel">
+    <value>Destinasyon</value>
+  </data>
+  <data name="SearchForm.TypeLabel">
+    <value>Tur</value>
+  </data>
+  <data name="SearchForm.DurationLabel">
+    <value>Sure</value>
+  </data>
+  <data name="SearchForm.GuestsLabel">
+    <value>Misafir</value>
+  </data>
+  <data name="SearchForm.LanguageLabel">
+    <value>Dil</value>
+  </data>
+  <data name="SearchForm.MonthLabel">
+    <value>Farketmez</value>
+  </data>
+  <data name="SearchForm.StayDurationLabel">
+    <value>Farketmez</value>
+  </data>
+  <data name="SearchForm.PriceFilterLabel">
+    <value>Fiyata Gore Filtrele</value>
+  </data>
+  <data name="SearchForm.PriceLabel">
+    <value>Fiyat:</value>
+  </data>
+  <data name="Tour.Archive.PageTitle">
+    <value>Turlar</value>
+  </data>
+  <data name="Tour.Archive.BreadcrumbTitle">
+    <value>Tur Arsivi</value>
+  </data>
+  <data name="Tour.Archive.BreadcrumbHome">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Tour.Archive.BreadcrumbCurrent">
+    <value>Tur Paketi</value>
+  </data>
+  <data name="Tour.Archive.ShowingResults">
+    <value>Gosterilen</value>
+  </data>
+  <data name="Tour.Archive.ResultsSuffix">
+    <value>sonuc</value>
+  </data>
+  <data name="Tour.Archive.Filtered">
+    <value>Filtreli</value>
+  </data>
+  <data name="Tour.Archive.NoTourFound">
+    <value>Secilen filtreler icin tur bulunamadi.</value>
+  </data>
+  <data name="Tour.Archive.Featured">
+    <value>One Cikan</value>
+  </data>
+  <data name="Tour.Archive.ReviewCount">
+    <value>({0} Degerlendirme)</value>
+  </data>
+  <data name="Tour.Archive.DaysCount">
+    <value>{0} gun</value>
+  </data>
+  <data name="Tour.Archive.PersonCount">
+    <value>{0} Kisi</value>
+  </data>
+  <data name="Tour.Archive.From">
+    <value>Baslangic</value>
+  </data>
+  <data name="Tour.Archive.Destinations">
+    <value>Destinasyonlar</value>
+  </data>
+  <data name="Tour.Archive.Categories">
+    <value>Kategoriler</value>
+  </data>
+  <data name="Tour.Detail.PageTitleFallback">
+    <value>Tur Detayi</value>
+  </data>
+  <data name="Tour.Detail.NotFound">
+    <value>Tur bulunamadi.</value>
+  </data>
+  <data name="Tour.Detail.TabInformation">
+    <value>Bilgiler</value>
+  </data>
+  <data name="Tour.Detail.TabTourPlaning">
+    <value>Tur Plani</value>
+  </data>
+  <data name="Tour.Detail.TabLocationShare">
+    <value>Konum</value>
+  </data>
+  <data name="Tour.Detail.TabReviews">
+    <value>Yorumlar</value>
+  </data>
+  <data name="Tour.Detail.AdvanceFacilities">
+    <value>Gelismis Olanaklar</value>
+  </data>
+  <data name="Tour.Detail.WhatToExpect">
+    <value>Neler Beklemelisiniz</value>
+  </data>
+  <data name="Tour.Detail.DepartureReturn">
+    <value>Kalkis ve Donus</value>
+  </data>
+  <data name="Tour.Detail.DepartureLocation">
+    <value>Kalkis Konumu</value>
+  </data>
+  <data name="Tour.Detail.DepartureTime">
+    <value>Kalkis Saati</value>
+  </data>
+  <data name="Tour.Detail.ReturnTime">
+    <value>Donus Saati</value>
+  </data>
+  <data name="Tour.Detail.IncludedExclude">
+    <value>Dahil/Haric</value>
+  </data>
+  <data name="Tour.Detail.TourAmenities">
+    <value>Tur Olanaklari</value>
+  </data>
+  <data name="Tour.Detail.TourPlanTitle">
+    <value>Tur Plani :</value>
+  </data>
+  <data name="Tour.Detail.TourPlanEmpty">
+    <value>Bu tur icin plan detayi bulunmuyor.</value>
+  </data>
+  <data name="Tour.Detail.DayTitle">
+    <value>Gun {0}: {1}</value>
+  </data>
+  <data name="Tour.Detail.Description">
+    <value>Aciklama:</value>
+  </data>
+  <data name="Tour.Detail.ClientReviews">
+    <value>Misafir Yorumlari</value>
+  </data>
+  <data name="Tour.Detail.ReviewsCount">
+    <value>{0} Yorum</value>
+  </data>
+  <data name="Tour.Detail.ReviewAverageOutOf">
+    <value>(5 uzerinden {0})</value>
+  </data>
+  <data name="Tour.Detail.NoReviewYet">
+    <value>Henuz yorum yok. Ilk yorumu siz yapin.</value>
+  </data>
+  <data name="Tour.Detail.WriteYourReview">
+    <value>Yorumunuzu Yazin</value>
+  </data>
+  <data name="Tour.Detail.PlaceholderName">
+    <value>Adinizi girin*</value>
+  </data>
+  <data name="Tour.Detail.ScoreLabel">
+    <value>Puan*</value>
+  </data>
+  <data name="Tour.Detail.StarAriaLabel">
+    <value>{0} yildiz</value>
+  </data>
+  <data name="Tour.Detail.PlaceholderReview">
+    <value>Yorumunuzu girin*</value>
+  </data>
+  <data name="Tour.Detail.SendReview">
+    <value>Yorumu Gonder</value>
+  </data>
+  <data name="Tour.Detail.BookThisTour">
+    <value>Bu Turu Rezerve Et</value>
+  </data>
+  <data name="Tour.Detail.PlaceholderNameSurname">
+    <value>Ad Soyad</value>
+  </data>
+  <data name="Tour.Detail.PlaceholderEmail">
+    <value>E-posta</value>
+  </data>
+  <data name="Tour.Detail.PlaceholderPhone">
+    <value>Telefon Numarasi</value>
+  </data>
+  <data name="Tour.Detail.Child">
+    <value>Cocuk</value>
+  </data>
+  <data name="Tour.Detail.Youth">
+    <value>Genc</value>
+  </data>
+  <data name="Tour.Detail.Adult">
+    <value>Yetiskin</value>
+  </data>
+  <data name="Tour.Detail.ReserveNow">
+    <value>Simdi Rezerve Et</value>
+  </data>
+  <data name="Tour.Detail.RecentTours">
+    <value>Son Turlar</value>
+  </data>
+  <data name="Tour.Detail.From">
+    <value>Baslangic</value>
+  </data>
+  <data name="Tour.Detail.TempDataFillReview">
+    <value>Lutfen tum yorum alanlarini doldurun.</value>
+  </data>
+  <data name="Tour.Detail.TempDataReviewSubmitted">
+    <value>Yorumunuz alindi ve onay bekliyor.</value>
+  </data>
+  <data name="Tour.Detail.TempDataFillReservation">
+    <value>Lutfen rezervasyon alanlarini doldurun.</value>
+  </data>
+  <data name="Blog.Index.PageTitle">
+    <value>Bloglar</value>
+  </data>
+  <data name="Blog.Index.BreadcrumbTitle">
+    <value>Blog Sayfasi</value>
+  </data>
+  <data name="Blog.Index.BreadcrumbHome">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Blog.Index.BreadcrumbCurrent">
+    <value>Blog Sayfasi</value>
+  </data>
+  <data name="Blog.Index.Empty">
+    <value>Bu filtre icin blog yazisi bulunamadi.</value>
+  </data>
+  <data name="Blog.Index.CommentsLabel">
+    <value>Yorumlar ({0})</value>
+  </data>
+  <data name="Blog.Index.ReadMinuteLabel">
+    <value>{0} dk Okuma</value>
+  </data>
+  <data name="Blog.Index.ReadMore">
+    <value>Devamini Oku</value>
+  </data>
+  <data name="Blog.Index.Search">
+    <value>Ara</value>
+  </data>
+  <data name="Blog.Index.SearchPlaceholder">
+    <value>Yazin ve Enter'a basin</value>
+  </data>
+  <data name="Blog.Index.RecentNews">
+    <value>Son Haberler</value>
+  </data>
+  <data name="Blog.Index.Categories">
+    <value>Kategoriler</value>
+  </data>
+  <data name="Blog.Index.PopularTags">
+    <value>Populer Etiketler</value>
+  </data>
+  <data name="Blog.Detail.PageTitleFallback">
+    <value>Blog Detayi</value>
+  </data>
+  <data name="Blog.Detail.NotFound">
+    <value>Blog bulunamadi.</value>
+  </data>
+  <data name="Blog.Detail.BreadcrumbTitle">
+    <value>Blog Detaylari</value>
+  </data>
+  <data name="Blog.Detail.BreadcrumbHome">
+    <value>Ana Sayfa</value>
+  </data>
+  <data name="Blog.Detail.BreadcrumbBlog">
+    <value>Blog</value>
+  </data>
+  <data name="Blog.Detail.CommentsLabel">
+    <value>Yorumlar ({0})</value>
+  </data>
+  <data name="Blog.Detail.ReadMinuteLabel">
+    <value>{0} dk Okuma</value>
+  </data>
+  <data name="Blog.Detail.TagLabel">
+    <value>Etiket:</value>
+  </data>
+  <data name="Blog.Detail.RecentNews">
+    <value>Son Haberler</value>
+  </data>
+  <data name="Blog.Detail.Categories">
+    <value>Kategoriler</value>
+  </data>
+  <data name="Blog.Detail.PopularTags">
+    <value>Populer Etiketler</value>
+  </data>
+  <data name="Admin.Reservations.ExportPdf">
+    <value>PDF Dışa Aktar</value>
+  </data>
+  <data name="Admin.Reservations.PdfTitle">
+    <value>Rezervasyon Raporu</value>
+  </data>
+  <data name="Admin.Reservations.ColumnTour">
+    <value>Tur</value>
+  </data>
+  <data name="Admin.Reservations.ColumnName">
+    <value>Ad Soyad</value>
+  </data>
+  <data name="Admin.Reservations.ColumnEmail">
+    <value>E-posta</value>
+  </data>
+  <data name="Admin.Reservations.ColumnDate">
+    <value>Tarih</value>
+  </data>
+  <data name="Admin.Reservations.ColumnTime">
+    <value>Saat</value>
+  </data>
+  <data name="Admin.Reservations.ColumnPeople">
+    <value>Kişi Sayısı</value>
+  </data>
+  <data name="Admin.Reservations.ColumnCreated">
+    <value>Oluşturulma</value>
+  </data>
+  <data name="Tour.Archive.PaginationPrevious">
+    <value>Önceki</value>
+  </data>
+  <data name="Tour.Archive.PaginationNext">
+    <value>Sonraki</value>
+  </data>
+  <data name="Tour.Detail.TabShotGallery">
+    <value>Galeri</value>
+  </data>
+  <data name="Tour.Detail.GalleryEmpty">
+    <value>Galeri görseli bulunmamaktadır.</value>
+  </data>
+  <data name="Admin.Tour.ImageUrlsLabel">
+    <value>Galeri Görsel URL'leri (her satıra bir tane)</value>
+  </data>
+</root>

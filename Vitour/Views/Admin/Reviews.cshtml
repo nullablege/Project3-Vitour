@@ -1,0 +1,49 @@
+@model List<AdminReviewListItemViewModel>
+@using Vitour.Enums
+
+<div class="inner-header mb-40">
+    <h3 class="title">Reviews</h3>
+</div>
+
+<div class="widget-dash-board">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Tour</th>
+                    <th>Name</th>
+                    <th>Score</th>
+                    <th>State</th>
+                    <th>Detail</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.TourTitle</td>
+                        <td>@item.NameSurname</td>
+                        <td>@item.Score</td>
+                        <td>@item.ReviewState</td>
+                        <td>@item.Detail</td>
+                        <td class="flex-three">
+                            <form asp-action="ReviewStateChange" asp-controller="Admin" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.ReviewId" />
+                                <input type="hidden" name="reviewState" value="@ReviewState.Approved" />
+                                <button type="submit" class="btn-main"><p class="btn-main-text">Approve</p></button>
+                            </form>
+                            <form asp-action="ReviewStateChange" asp-controller="Admin" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.ReviewId" />
+                                <input type="hidden" name="reviewState" value="@ReviewState.Rejected" />
+                                <button type="submit" class="btn-main"><p class="btn-main-text">Reject</p></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

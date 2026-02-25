@@ -1,0 +1,86 @@
+@model List<TestimonialViewModel>
+
+@{
+    string NormalizeAssetUrl(string value, string fallback)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+        {
+            return fallback;
+        }
+
+        if (value.StartsWith("~/", StringComparison.Ordinal))
+        {
+            return value[1..];
+        }
+
+        if (value.StartsWith("/assets/", StringComparison.OrdinalIgnoreCase))
+        {
+            return $"/vitour{value}";
+        }
+
+        return value;
+    }
+
+    var items = Model ?? new List<TestimonialViewModel>();
+    var sideImage1 = items.Count > 0 ? NormalizeAssetUrl(items[0].TestimonialImageUrl, "/vitour/assets/images/page/testimonial1.jpg") : "/vitour/assets/images/page/testimonial1.jpg";
+    var sideImage2 = items.Count > 1 ? NormalizeAssetUrl(items[1].TestimonialImageUrl, "/vitour/assets/images/page/testimonial2.jpg") : "/vitour/assets/images/page/testimonial2.jpg";
+}
+
+<section class="widget-testimonial-style01">
+    <div class="tf-container">
+        <div class="row">
+            <div class="col-md-5 relative">
+                <div class="image-box-tesimonial box-testimonial1 wow fadeInLeft animated" data-wow-delay="0.1s">
+                    <img src="@sideImage1" alt="">
+                </div>
+                <div class="image-box-tesimonial box-testimonial2 wow fadeInUp animated" data-wow-delay="0.3s">
+                    <img src="@sideImage2" alt="">
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="widget-testimonial overflow-hidden">
+                    @if (items.Count == 0)
+                    {
+                        <div class="center pt-40 pb-40">
+                            <h3>No testimonial available.</h3>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="swiper mySwiper2">
+                            <div class="swiper-wrapper">
+                                @foreach (var item in items)
+                                {
+                                    <div class="swiper-slide">
+                                        <div class="testimonial-content relative">
+                                            <div class="profile mb-15">
+                                                <h3 class="name">@item.TestimonialName</h3>
+                                                <span class="job">@item.TestimonialTitle</span>
+                                            </div>
+                                            <p class="tes">@item.TestimonialComment</p>
+                                            <span class="line"></span>
+                                            <div class="icon-tes flex-five">
+                                                <i class="icon-Group-1000002944"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                        <div class="swiper testimonial-image">
+                            <div class="swiper-wrapper">
+                                @foreach (var item in items)
+                                {
+                                    var imageUrl = NormalizeAssetUrl(item.TestimonialImageUrl, "/vitour/assets/images/avata/9.jpg");
+                                    <div class="swiper-slide avata">
+                                        <img src="@imageUrl" alt="Image Testimonial">
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

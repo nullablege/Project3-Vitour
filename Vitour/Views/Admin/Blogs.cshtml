@@ -1,0 +1,41 @@
+@model List<Vitour.Dtos.BlogPostDtos.ResultBlogPostDto>
+
+<div class="inner-header mb-40">
+    <h3 class="title">Blogs</h3>
+    <a href="@Url.Action("BlogCreate", "Admin")" class="btn-main"><p class="btn-main-text">Create</p></a>
+</div>
+
+<div class="widget-dash-board">
+    <div class="table-responsive">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Category</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.BlogTitle</td>
+                        <td>@item.BlogCategory</td>
+                        <td>@item.BlogDate.ToString("dd.MM.yyyy")</td>
+                        <td>@(item.BlogStatus ? "Active" : "Passive")</td>
+                        <td class="flex-three">
+                            <a href="@Url.Action("BlogEdit", "Admin", new { id = item.BlogId })" class="btn-main"><p class="btn-main-text">Edit</p></a>
+                            <form asp-action="BlogDelete" asp-controller="Admin" method="post">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@item.BlogId" />
+                                <button type="submit" class="btn-main"><p class="btn-main-text">Delete</p></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

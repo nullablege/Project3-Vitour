@@ -1,0 +1,62 @@
+@model AdminTourFormViewModel
+
+<div class="inner-header mb-40">
+    <h3 class="title">Create Tour</h3>
+</div>
+
+<div class="widget-dash-board">
+    <form asp-action="TourCreate" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <div class="row">
+            <div class="col-md-6">
+                <div class="input-wrap mb-20"><label>Title</label><input asp-for="Title"></div>
+                <div class="input-wrap mb-20"><label>Badge</label><input asp-for="Badge"></div>
+                <div class="input-wrap mb-20"><label>Cover Image Url</label><input asp-for="CoverImageUrl"></div>
+                <div class="input-wrap mb-20"><label>Category</label>
+                    <select asp-for="CategoryId" class="form-control">
+                        @foreach (var category in Model.Categories ?? new List<AdminSelectOptionViewModel>())
+                        {
+                            <option value="@category.Value">@category.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="input-wrap mb-20"><label>Destination</label>
+                    <select asp-for="DestinationId" class="form-control">
+                        @foreach (var destination in Model.Destinations ?? new List<AdminSelectOptionViewModel>())
+                        {
+                            <option value="@destination.Value">@destination.Text</option>
+                        }
+                    </select>
+                </div>
+                <div class="input-wrap mb-20"><label>Day Count</label><input asp-for="DayCount" type="number"></div>
+                <div class="input-wrap mb-20"><label>Personal Count</label><input asp-for="PersonalCount" type="number"></div>
+                <div class="input-wrap mb-20"><label>Capacity</label><input asp-for="Capacity" type="number"></div>
+                <div class="input-wrap mb-20"><label>Price</label><input asp-for="Price" type="number" step="0.01"></div>
+                <div class="input-wrap mb-20"><label>Discounted Price</label><input asp-for="DiscountedPrice" type="number" step="0.01"></div>
+                <div class="input-wrap mb-20"><label>Star Count</label><input asp-for="StarCount" type="number" step="0.1"></div>
+                <div class="checkbox mb-20"><input asp-for="IsFeatured" type="checkbox"><label asp-for="IsFeatured">Featured</label></div>
+                <div class="checkbox mb-20"><input asp-for="IsStatus" type="checkbox"><label asp-for="IsStatus">Active</label></div>
+            </div>
+            <div class="col-md-6">
+                <div class="input-wrap mb-20"><label>Location Country</label><input asp-for="LocationCountry"></div>
+                <div class="input-wrap mb-20"><label>Location City</label><input asp-for="LocationCity"></div>
+                <div class="input-wrap mb-20"><label>Location Address</label><input asp-for="LocationAddress"></div>
+                <div class="input-wrap mb-20"><label>Latitude</label><input asp-for="Latitude"></div>
+                <div class="input-wrap mb-20"><label>Longitude</label><input asp-for="Longitude"></div>
+                <div class="input-wrap mb-20"><label>Departure Location</label><input asp-for="DepartureLocation"></div>
+                <div class="input-wrap mb-20"><label>Departure Time</label><input asp-for="DepartureTime"></div>
+                <div class="input-wrap mb-20"><label>Return Time</label><input asp-for="ReturnTime"></div>
+                <div class="input-wrap mb-20"><label>Description</label><textarea asp-for="Description" rows="4"></textarea></div>
+                <div class="input-wrap mb-20"><label>Advance Facilities Description</label><textarea asp-for="AdvanceFacilitiesDescription" rows="4"></textarea></div>
+            </div>
+        </div>
+        <div class="input-wrap mb-20"><label>@L["Admin.Tour.ImageUrlsLabel"]</label><textarea asp-for="ImageUrlsText" rows="4"></textarea></div>
+        <div class="input-wrap mb-20"><label>What To Expect (one line each)</label><textarea asp-for="WhatToExpectText" rows="4"></textarea></div>
+        <div class="input-wrap mb-20"><label>Included (one line each)</label><textarea asp-for="IncludedText" rows="4"></textarea></div>
+        <div class="input-wrap mb-20"><label>Excluded (one line each)</label><textarea asp-for="ExcludedText" rows="4"></textarea></div>
+        <div class="input-wrap mb-20"><label>Amenities (one line each)</label><textarea asp-for="AmenitiesText" rows="4"></textarea></div>
+        <div class="input-wrap mb-20"><label>Tour Plan (Day|Title|Description|Highlight1,Highlight2)</label><textarea asp-for="TourPlanText" rows="6"></textarea></div>
+        <div class="input-wrap mb-20"><label>Pricings (Label|Price|ExtraServicePrice)</label><textarea asp-for="PricingsText" rows="6"></textarea></div>
+        <button type="submit" class="btn-main"><p class="btn-main-text">Save</p></button>
+    </form>
+</div>

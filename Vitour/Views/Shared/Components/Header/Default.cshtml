@@ -1,0 +1,134 @@
+@model HeaderViewModel
+
+@{
+    var socialMedias = Model.SocialMedias ?? new List<SocialMediaViewModel>();
+    var activeCulture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.ToLowerInvariant() == "tr" ? "tr" : "en";
+    var activeCultureText = activeCulture == "tr"
+        ? L["Home.Header.CultureTurkish"].Value
+        : L["Home.Header.CultureEnglish"].Value;
+    var cultureSetUrl = Url.Action("Set", "Culture") ?? "/Culture/Set";
+}
+
+<header class="main-header flex">
+    <div id="header">
+        <div class="header-top">
+            <div class="header-top-wrap flex-two">
+                <div class="header-top-right">
+                    <ul class="flex-three">
+                        <li class="flex-three">
+                            <i class="icon-day"></i>
+                            <span>@DateTime.Now.ToString("dddd, MMM dd, yyyy")</span>
+                        </li>
+                        <li class="flex-three">
+                            <i class="icon-mail"></i>
+                            <span>info@vitour.com</span>
+                        </li>
+                        <li class="flex-three">
+                            <i class="icon-phone"></i>
+                            <span>+90 555 000 00 00</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="header-top-left flex-two">
+                    <a href="@Url.Action("Archive", "Tour")" class="booking">
+                        <i class="icon-19"></i>
+                        <span>@L["Home.Header.BookingNow"]</span>
+                    </a>
+                    <div class="follow-social flex-two">
+                        <span>@L["Home.Header.FollowUs"]</span>
+                        <ul class="flex-two">
+                            @foreach (var socialMedia in socialMedias)
+                            {
+                                <li><a href="@socialMedia.SocialMediaUrl" target="_blank" rel="noopener noreferrer"><i class="@socialMedia.SocialMediaIcon"></i></a></li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="header-lower">
+            <div class="tf-container full">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <div class="inner-container flex justify-space align-center">
+                            <div class="mobile-nav-toggler mobie-mt mobile-button">
+                                <i class="icon-Vector3"></i>
+                            </div>
+                            <div class="logo-box">
+                                <div class="logo">
+                                    <a href="@Url.Action("Index", "Home")">
+                                        <img src="~/vitour/assets/images/logo.png" alt="Logo">
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="nav-outer flex align-center">
+                                <nav class="main-menu show navbar-expand-md">
+                                    <div class="navbar-collapse collapse clearfix" id="navbarSupportedContent">
+                                        <ul class="navigation clearfix">
+                                            <li><a href="@Url.Action("Index", "Home")">@L["Home.Header.MenuHome"]</a></li>
+                                            <li><a href="@Url.Action("Archive", "Tour")">@L["Home.Header.MenuTours"]</a></li>
+                                            <li><a href="@Url.Action("Index", "Blog")">@L["Home.Header.MenuBlog"]</a></li>
+                                            <li><a href="@Url.Action("Dashboard", "Admin")">@L["Home.Header.MenuAdmin"]</a></li>
+                                        </ul>
+                                    </div>
+                                </nav>
+                            </div>
+                            <div class="header-account flex align-center">
+                                <div class="language" data-culture-container data-culture-set-url="@cultureSetUrl">
+                                    <div class="nice-select" tabindex="0" data-active-culture="@activeCulture">
+                                        <img src="~/vitour/assets/images/page/language.svg" alt=""><span class="current">@activeCultureText</span>
+                                        <ul class="list">
+                                            <li data-value="tr" data-culture="tr" class="option @(activeCulture == "tr" ? "selected" : "")">
+                                                <img src="~/vitour/assets/images/page/language.svg" alt="">@L["Home.Header.CultureTurkish"]
+                                            </li>
+                                            <li data-value="en" data-culture="en" class="option @(activeCulture == "en" ? "selected" : "")">
+                                                <img src="~/vitour/assets/images/page/language.svg" alt="">@L["Home.Header.CultureEnglish"]
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="search-mobie relative">
+                                    <div class="dropdown">
+                                        <a type="button" class="show-search" data-bs-toggle="dropdown" aria-expanded="false">
+                                            <i class="icon-Vector5"></i>
+                                        </a>
+                                        <ul class="dropdown-menu top-search">
+                                            <form action="@Url.Action("Archive", "Tour")" id="search-bar-widget" method="get">
+                                                <input type="text" name="destination" placeholder="@L["Home.Header.SearchPlaceholder"]">
+                                                <button type="submit"><i class="icon-search-2"></i></button>
+                                            </form>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="register">
+                                    <ul class="flex align-center">
+                                        <li>
+                                            <a href="@Url.Action("Dashboard", "Admin")" class="flex-three">
+                                                <img src="~/vitour/assets/images/page/avata.jpg" alt="image">
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                                <img src="https://themesflat.co/html/vitour/assets/images/page/fl1.png" alt="" class="fly-ab">
+        </div>
+    </div>
+    <a href="javascript:void(0);" class="header-sidebar flex-three" data-bs-toggle="offcanvas" data-bs-target="#offcanvasRight" aria-controls="offcanvasRight">
+        <i class="icon-Bars"></i>
+    </a>
+    <div class="close-btn"><span class="icon flaticon-cancel-1"></span></div>
+    <div class="mobile-menu">
+        <div class="menu-backdrop"></div>
+        <nav class="menu-box">
+            <div class="nav-logo"><a href="@Url.Action("Index", "Home")"><img src="~/vitour/assets/images/logo2.png" alt=""></a></div>
+            <div class="bottom-canvas">
+                <div class="menu-outer">
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
