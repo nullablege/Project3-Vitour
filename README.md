@@ -30,6 +30,7 @@ Projeyi yerel ortamınızda çalıştırmak için aşağıdaki adımları izleye
  ```bash
    git clone [https://github.com/nullablege/Project3-Vitour.git](https://github.com/nullablege/Project3-Vitour.git)
    ```
+2. Review Toksisite Puanı için appsettings.json'da bulunan "ApiKey": "YOUR_GEMINI_API_KEY" kısmını doldurun
 
 Ana Sayfa 
 <img width="2559" height="1339" alt="image" src="https://github.com/user-attachments/assets/bbbf82ee-c5e5-446a-a499-ca2b015612f1" />
